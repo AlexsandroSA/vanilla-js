@@ -4,8 +4,6 @@ import { Icon } from "astro-icon/components";
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/Hero.astro";
-import SectionHeading from "@/components/home/SectionHeading.astro";
-import DifficultyBadge from "@/components/home/DifficultyBadge.astro";
 import { REPOSITORY } from "@/consts";
 
 const title = "Projetos";
@@ -16,32 +14,13 @@ const projects = (await getCollection("projects"))
 	.map(({ id, data }) => ({ id, ...data }))
 	.toSorted((a, b) => a.number - b.number);
 
-const categories = [
-	{
-		name: "Componentes UI",
-		description:
-			"Modais, tooltips, dropdowns, tabs e outros elementos de interface",
-	},
-	{
-		name: "Web APIs",
-		description:
-			"Intersection Observer, Geolocation, Web Storage, Fetch e mais",
-	},
-	{
-		name: "Utilitários",
-		description: "Debounce, throttle, deep clone, formatadores e helpers",
-	},
-	{
-		name: "Mini Apps",
-		description: "Aplicações completas como todo lists, calculadoras e jogos",
-	},
-];
-
-const statusLabel = {
-	soon: "Em breve",
-	wip: "Em andamento",
-	done: "Disponível",
-};
+const categories = (await getCollection("categories"))
+	.toSorted((a, b) => a.data.order - b.data.order)
+	.map(({ id, data }) => ({
+		id,
+		...data,
+		count: projects.filter((project) => project.category.id === id).length,
+	}));
 ---
 
 <PageLayout title={title} description={description}>
@@ -55,12 +34,20 @@ const statusLabel = {
 		</h2>
 		<ul role="list" class="grid grid-cols-2 gap-3 lg:grid-cols-4">
 			{categories.map((category) => (
-				<li class="border border-line bg-surface p-4">
+				<li class="group relative border border-line bg-surface p-4 transition-colors hover:border-accent">
 					<h3 class="text-sm font-bold text-fg">
 						<span class="mr-1 text-accent">//</span>
-						{category.name}
+						<a
+							href={`/projetos/categoria/${category.id}/`}
+							class="after:absolute after:inset-0 after:content-['']"
+						>
+							{category.title}
+						</a>
 					</h3>
 					<p class="mt-2 text-xs/5 text-muted">{category.description}</p>
+					<p class="mt-3 text-xs font-bold text-accent">
+						{category.count} {category.count === 1 ? "desafio" : "desafios"} →
+					</p>
 				</li>
 			))}
 		</ul>

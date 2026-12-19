@@ -19,11 +19,26 @@ const blog = defineCollection({
 		}),
 });
 
+const categories = defineCollection({
+	loader: file("./src/content/categories.json"),
+	schema: z.object({
+		/** Display order; the file loader would otherwise sort by id. */
+		order: z.number().int().positive(),
+		title: z.string().min(1),
+		/** One line, shown on the card in /projetos. */
+		description: z.string().min(1),
+		/** Opening paragraph of the category page. */
+		intro: z.string().min(1),
+		topics: z.array(z.string().min(1)).min(1),
+	}),
+});
+
 const projects = defineCollection({
 	loader: file("./src/content/projects.json"),
 	schema: z.object({
 		/** Stable challenge number, shown as #001. */
 		number: z.number().int().positive(),
+		category: reference("categories"),
 		title: z.string().min(1),
 		description: z.string().min(1),
 		tags: z.array(z.string()),
@@ -63,4 +78,11 @@ const challenges = defineCollection({
 	}),
 });
 
-export const collections = { blog, projects, features, oneliners, challenges };
+export const collections = {
+	blog,
+	projects,
+	features,
+	oneliners,
+	challenges,
+	categories,
+};

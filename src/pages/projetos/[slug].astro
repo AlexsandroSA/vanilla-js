@@ -1,0 +1,59 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getEntry, getCollection, render } from "astro:content";
+
+import PageLayout from "@/layouts/PageLayout.astro";
+import Prose from "@/components/Prose.astro";
+import DifficultyBadge from "@/components/home/DifficultyBadge.astro";
+
+export const getStaticPaths = (async () => {
+	const challenges = await getCollection("challenges");
+
+	return Promise.all(
+		challenges.map(async (challenge) => {
+			const project = await getEntry(challenge.data.project);
+			if (!project) {
+				throw new Error(`Challenge "${challenge.id}" has no matching project.`);
+			}
+			return {
+				params: { slug: project.id },
+				props: { challenge, project },
+			};
+		}),
+	);
+}) satisfies GetStaticPaths;
+
+const { challenge, project } = Astro.props;
+const { Content } = await render(challenge);
+const { number, title, description, difficulty, tags } = project.data;
+---
+
+<PageLayout title={`Desafio: ${title}`} description={description}>
+	<nav aria-label="Navegação estrutural" class="pt-6 text-xs text-muted">
+		<a href="/projetos/" class="transition-colors hover:text-accent">
+			← /projetos
+		</a>
+	</nav>
+
+	<div class="mb-10 border-b border-line pt-6 pb-8">
+		<p class="text-xs text-accent">#{String(number).padStart(3, "0")}</p>
+		<h1 class="mt-3 text-3xl font-extrabold tracking-tight text-fg sm:text-4xl">
+			{title}
+		</h1>
+		<p class="mt-3 max-w-2xl text-sm/6 text-muted">{description}</p>
+
+		<div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted">
+			<DifficultyBadge difficulty={difficulty} />
+			<span>~{challenge.data.estimatedMinutes} min</span>
+			<ul role="list" class="flex flex-wrap gap-2">
+				{[...new Set([...tags, ...challenge.data.concepts])].map((tag) => (
+					<li class="border border-line px-2 py-0.5">{tag}</li>
+				))}
+			</ul>
+		</div>
+	</div>
+
+	<Prose>
+		<Content />
+	</Prose>
+</PageLayout>

@@ -1,5 +1,5 @@
 import { file, glob } from "astro/loaders";
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { z } from "astro/zod";
 
 const blog = defineCollection({
@@ -53,4 +53,14 @@ const oneliners = defineCollection({
 	}),
 });
 
-export const collections = { blog, projects, features, oneliners };
+const challenges = defineCollection({
+	loader: glob({ base: "./src/content/challenges", pattern: "**/*.md" }),
+	schema: z.object({
+		/** The projects entry this challenge page belongs to. */
+		project: reference("projects"),
+		estimatedMinutes: z.number().int().positive(),
+		concepts: z.array(z.string().min(1)).default([]),
+	}),
+});
+
+export const collections = { blog, projects, features, oneliners, challenges };

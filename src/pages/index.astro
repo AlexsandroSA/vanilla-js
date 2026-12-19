@@ -23,7 +23,13 @@ const oneLiner = pickDaily(
 );
 
 const recentPosts = posts.slice(0, 4);
-const featuredProjects = projects.slice(0, 4);
+// Challenges that are already playable come first.
+const featuredProjects = projects
+	.toSorted(
+		(a, b) =>
+			Number(b.data.status === "done") - Number(a.data.status === "done"),
+	)
+	.slice(0, 4);
 
 const stats = [
 	{ value: posts.length, label: "artigos" },
@@ -63,13 +69,13 @@ const stats = [
 				href="/projetos/"
 			/>
 			<ul role="list" class="mt-6 grid gap-3 sm:grid-cols-2">
-				{featuredProjects.map(({ data }) => (
+				{featuredProjects.map(({ id, data }) => (
 					<ChallengeCard
 						number={data.number}
 						title={data.title}
 						difficulty={data.difficulty}
 						status={data.status}
-						href="/projetos/"
+						href={data.status === "done" ? `/projetos/${id}/` : "/projetos/"}
 					/>
 				))}
 			</ul>

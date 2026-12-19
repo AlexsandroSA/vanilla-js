@@ -50,7 +50,7 @@
     "description": "Implementação de tema escuro com persistência em localStorage e respeito às preferências do sistema.",
     "tags": ["CSS Variables", "localStorage", "Media Queries"],
     "difficulty": "Iniciante",
-    "status": "soon",
+    "status": "done",
     "number": 6
   }
 ]

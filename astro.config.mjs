@@ -18,10 +18,11 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 		build: {
-			// Never inline scripts: the CSP in vercel.json does not allow inline scripts.
-			// Returning undefined keeps Vite's default for every other asset.
+			// Never inline scripts or fonts: the CSP in vercel.json allows neither
+			// inline scripts nor data: fonts. Returning undefined keeps Vite's
+			// default for every other asset.
 			assetsInlineLimit: (filePath) =>
-				filePath.endsWith(".js") ? false : undefined,
+				/\.(js|woff2?)$/.test(filePath) ? false : undefined,
 		},
 	},
 	markdown: {

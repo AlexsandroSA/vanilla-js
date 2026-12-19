@@ -17,17 +17,17 @@ const props = Astro.props;
 	<head>
 		<PageHead {...props} />
 	</head>
-	<body class="border-t-8 border-amber-300">
+	<body class="min-h-screen bg-bg text-fg">
 		<a
 			href="#conteudo"
-			class="sr-only rounded-md bg-amber-300 px-4 py-2 font-semibold text-gray-900 focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60]"
+			class="sr-only bg-accent px-4 py-2 font-semibold text-accent-fg focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60]"
 		>
 			Pular para o conteúdo
 		</a>
 
 		<PageHeader />
 
-		<main id="conteudo" tabindex="-1" class="mx-auto max-w-4xl px-4 py-8">
+		<main id="conteudo" tabindex="-1" class="mx-auto max-w-5xl px-4 py-8">
 			<slot />
 		</main>
 

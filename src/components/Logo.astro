@@ -6,20 +6,25 @@ interface Props {
 const { size = "md" } = Astro.props;
 
 const sizeClasses = {
-	sm: "text-lg",
-	md: "text-xl",
-	lg: "text-2xl",
+	sm: "text-sm",
+	md: "text-base",
+	lg: "text-base",
 };
 ---
 
 <span
 	class:list={[
-		"inline-flex items-baseline font-bold tracking-tight",
+		"inline-flex items-center gap-3 font-bold tracking-tight",
 		sizeClasses[size],
 	]}
 >
-	<span class="text-gray-900">Vanilla</span>
-	<span class="ml-0.5 rounded-md bg-amber-400 px-1.5 py-0.5 text-amber-900">
-		JS
+	<span
+		class="border border-accent px-1.5 py-0.5 text-xs leading-none text-accent"
+		aria-hidden="true"
+	>
+		JS_
+	</span>
+	<span class="text-fg">
+		vanilla<span class="text-accent">.</span>js
 	</span>
 </span>

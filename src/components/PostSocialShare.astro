@@ -1,59 +1,93 @@
 ---
-import { SocialShare } from "astro-social-share";
+import { Icon } from "astro-icon/components";
+
 import { SITE } from "@/consts";
 
-const { title, description } = Astro.props;
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "" } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const shareTitle = `${title} | ${SITE.TITLE}`;
+
+const e = encodeURIComponent;
+
+const networks = [
+	{
+		name: "X",
+		icon: "x",
+		href: `https://x.com/intent/post?url=${e(url)}&text=${e(title)}`,
+	},
+	{
+		name: "LinkedIn",
+		icon: "linkedin",
+		href: `https://www.linkedin.com/sharing/share-offsite/?url=${e(url)}`,
+	},
+	{
+		name: "Facebook",
+		icon: "facebook",
+		href: `https://www.facebook.com/sharer/sharer.php?u=${e(url)}`,
+	},
+	{
+		name: "WhatsApp",
+		icon: "whatsapp",
+		href: `https://wa.me/?text=${e(`${title} ${url}`)}`,
+	},
+	{
+		name: "Bluesky",
+		icon: "bluesky",
+		href: `https://bsky.app/intent/compose?text=${e(`${title} ${url}`)}`,
+	},
+	{
+		name: "E-mail",
+		icon: "email",
+		href: `mailto:?subject=${e(shareTitle)}&body=${e(`${description}\n\n${url}`)}`,
+	},
+];
 ---
 
-<section class="my-12 border-t border-gray-200 pt-10">
-	<div class="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50/50 p-8 text-center sm:p-10">
-		<div class="flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-2xl">
+<section
+	class="my-12 border-t border-gray-200 pt-10"
+	aria-labelledby="share-title"
+>
+	<div
+		class="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50/50 p-8 text-center sm:p-10"
+	>
+		<div
+			class="flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-2xl"
+			aria-hidden="true"
+		>
 			🚀
 		</div>
-		
+
 		<div>
-			<h3 class="text-xl font-bold text-gray-900">
+			<h2 id="share-title" class="text-xl font-bold text-gray-900">
 				Gostou do conteúdo?
-			</h3>
+			</h2>
 			<p class="mt-2 text-gray-600">
 				Compartilhe com outros desenvolvedores e ajude a espalhar conhecimento!
 			</p>
 		</div>
 
-		<div class="social-share-wrapper flex flex-wrap justify-center gap-3">
-			<SocialShare 
-				title={`${title} | ${SITE.TITLE}`} 
-				description={description} 
-			/>
-		</div>
+		<ul class="flex flex-wrap justify-center gap-3" role="list">
+			{
+				networks.map(({ name, icon, href }) => (
+					<li>
+						<a
+							href={href}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label={`Compartilhar no ${name}`}
+							class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:bg-amber-100 hover:text-amber-800 hover:shadow-md motion-reduce:hover:translate-y-0"
+						>
+							<Icon name={icon} class="h-5 w-5" />
+						</a>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
-
-<style>
-	.social-share-wrapper :global(a) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border-radius: 12px;
-		background-color: white;
-		border: 1px solid #e5e7eb;
-		color: #6b7280;
-		transition: all 0.2s ease;
-		box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-	}
-
-	.social-share-wrapper :global(a:hover) {
-		background-color: #fef3c7;
-		border-color: #fcd34d;
-		color: #92400e;
-		transform: translateY(-2px);
-		box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-	}
-
-	.social-share-wrapper :global(svg) {
-		width: 20px;
-		height: 20px;
-	}
-</style>

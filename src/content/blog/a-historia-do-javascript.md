@@ -5,8 +5,8 @@ description: "Um pouco da fascinante história de uma das linguagens de programa
 tags: ["JavaScript"]
 pubDate: 2025-03-01
 image:
-  src: "/assets/posts/a-historia-do-javascript.webp"
-  alt: ""
+  src: "../../assets/posts/a-historia-do-javascript.webp"
+  alt: "Ilustração de um ônibus espacial decolando entre nuvens de fogo e fumaça, simbolizando a ascensão do JavaScript"
 ---
 
 O JavaScript, uma das linguagens de programação mais populares do mundo, possui uma história rica e fascinante. Criada em um curto período de tempo, sua evolução a transformou de uma ferramenta simples para adicionar interatividade a páginas web em um pilar fundamental do desenvolvimento moderno.

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fundamentos",
+    "title": "Fundamentos Sólidos",
+    "description": "Domine os conceitos essenciais do JavaScript: closures, prototypes, event loop, hoisting e muito mais. Entenda como a linguagem funciona por baixo dos panos.",
+    "icon": "📚"
+  },
+  {
+    "id": "web-apis",
+    "title": "Web APIs em Ação",
+    "description": "Explore o poder das APIs nativas do navegador: DOM manipulation, Fetch API, Web Storage, IntersectionObserver, e outras ferramentas poderosas.",
+    "icon": "⚡"
+  },
+  {
+    "id": "boas-praticas",
+    "title": "Boas Práticas",
+    "description": "Aprenda padrões de projeto, clean code, performance optimization e técnicas que tornarão seu código mais legível, manutenível e eficiente.",
+    "icon": "✨"
+  },
+  {
+    "id": "projetos-reais",
+    "title": "Projetos Reais",
+    "description": "Construa aplicações do zero usando apenas JavaScript puro. De componentes interativos a SPAs completas, sem dependências externas.",
+    "icon": "🚀"
+  }
+]

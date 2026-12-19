@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+
+import PageLayout from "@/layouts/PageLayout.astro";
+import Hero from "@/components/Hero.astro";
+import PostList from "@/components/PostList.astro";
+import { SITE } from "@/consts";
+import { getPublishedPosts, type Post } from "@/utils/collections";
+
+export const getStaticPaths = (async ({ paginate }) => {
+	const posts = await getPublishedPosts();
+	return paginate(posts, { pageSize: SITE.POSTS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<Post>;
+}
+
+const { page } = Astro.props;
+
+const title =
+	page.currentPage === 1 ? "Blog" : `Blog: página ${page.currentPage}`;
+const description =
+	"Todos os artigos sobre JavaScript puro, Web APIs, algoritmos e estruturas de dados.";
+---
+
+<PageLayout title={title} description={description}>
+	<Hero title={title} description={description} />
+
+	<PostList posts={page.data} headingLevel="h2" />
+
+	{
+		page.lastPage > 1 && (
+			<nav
+				aria-label="Paginação"
+				class="mt-12 flex items-center justify-between text-sm font-medium"
+			>
+				{page.url.prev ? (
+					<a
+						href={page.url.prev}
+						rel="prev"
+						class="text-amber-800 hover:text-amber-700"
+					>
+						← Mais recentes
+					</a>
+				) : (
+					<span />
+				)}
+				<span class="text-gray-500">
+					Página {page.currentPage} de {page.lastPage}
+				</span>
+				{page.url.next ? (
+					<a
+						href={page.url.next}
+						rel="next"
+						class="text-amber-800 hover:text-amber-700"
+					>
+						Mais antigos →
+					</a>
+				) : (
+					<span />
+				)}
+			</nav>
+		)
+	}
+</PageLayout>

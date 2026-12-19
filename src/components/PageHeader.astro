@@ -2,12 +2,13 @@
 import Logo from "./Logo.astro";
 import { Icon } from "astro-icon/components";
 
-const pathname = new URL(Astro.request.url).pathname;
+const { pathname } = Astro.url;
 
 const navLinks = [
 	{ href: "/", label: "Home", icon: "home" },
-	{ href: "/projetos", label: "Projetos", icon: "projects" },
-	{ href: "/sobre", label: "Sobre", icon: "info" },
+	{ href: "/blog/", label: "Blog", icon: "blog" },
+	{ href: "/projetos/", label: "Projetos", icon: "projects" },
+	{ href: "/sobre/", label: "Sobre", icon: "info" },
 ];
 
 const isActive = (href: string) => {

@@ -1,0 +1,42 @@
+import { file, glob } from "astro/loaders";
+import { defineCollection, z } from "astro:content";
+
+const blog = defineCollection({
+	loader: glob({ base: "./src/content/blog", pattern: "**/*.md" }),
+	schema: ({ image }) =>
+		z.object({
+			isDraft: z.boolean().default(false),
+			title: z.string().min(1),
+			description: z.string().min(1),
+			tags: z.array(z.string().min(1)).default([]),
+			image: z.object({
+				src: image(),
+				alt: z.string().min(1),
+			}),
+			pubDate: z.coerce.date(),
+			updatedDate: z.coerce.date().optional(),
+		}),
+});
+
+const projects = defineCollection({
+	loader: file("./src/content/projects.json"),
+	schema: z.object({
+		title: z.string().min(1),
+		description: z.string().min(1),
+		tags: z.array(z.string()),
+		difficulty: z.enum(["Iniciante", "Intermediário", "Avançado"]),
+		status: z.enum(["soon", "wip", "done"]),
+		url: z.string().url().optional(),
+	}),
+});
+
+const features = defineCollection({
+	loader: file("./src/content/features.json"),
+	schema: z.object({
+		title: z.string().min(1),
+		description: z.string().min(1),
+		icon: z.string().min(1),
+	}),
+});
+
+export const collections = { blog, projects, features };

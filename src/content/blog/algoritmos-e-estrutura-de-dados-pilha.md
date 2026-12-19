@@ -1,12 +1,12 @@
 ---
 isDraft: false
 title: "Algoritmos e estruturas de dados: Pilha"
-description: ""
-tags: ["Javascript", "Algoritmos", "Estruturas de Dados"]
+description: "Pilha é uma estrutura de dados do tipo LIFO (last-in first-out), onde o último elemento a ser inserido será o primeiro a ser retirado."
+tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-10
 image:
-  src: "/assets/posts/algoritmos-e-estrutura-de-dados-pilha.webp"
-  alt: "Uma fila de pessoas fazendo referência a estruturas de dados do tipo LIFO (last-in first-out)"
+  src: "../../assets/posts/algoritmos-e-estrutura-de-dados-pilha.webp"
+  alt: "Uma pilha de xícaras e pratos fazendo referência à estrutura de dados do tipo LIFO (last-in first-out)"
 ---
 
 São estruturas de dados do tipo LIFO (last-in first-out), onde o último elemento a ser inserido, será o primeiro a ser retirado. Assim, uma pilha permite acesso a apenas um item de dados - o último inserido. Para processar o penúltimo item inserido, deve-se remover o último.
@@ -17,7 +17,7 @@ São estruturas de dados do tipo LIFO (last-in first-out), onde o último elemen
 - **pop():** Remove e retorna o elemento do topo da pilha.
 - **peek():** Retorna o elemento do topo da pilha sem removê-lo.
 - **isEmpty():** Verifica se a pilha está vazia.
-- **size():** Retorna o número1 de elementos na pilha.
+- **size():** Retorna o número de elementos na pilha.
 
 ### Implementando pilha em JavaScript
 

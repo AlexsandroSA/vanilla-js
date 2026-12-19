@@ -1,25 +1,19 @@
+// @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import partytown from "@astrojs/partytown";
-import rehypeExternalLinks from "rehype-external-links";
-
 import icon from "astro-icon";
+import rehypeExternalLinks from "rehype-external-links";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://www.vanilla-js.com.br/",
-	integrations: [
-		mdx(),
-		icon(),
-		sitemap(),
-		partytown({
-			config: {
-				forward: ["dataLayer.push"],
-			},
-		}),
-	],
+	site: "https://www.vanilla-js.com.br",
+	trailingSlash: "always",
+	prefetch: {
+		prefetchAll: true,
+		defaultStrategy: "hover",
+	},
+	integrations: [icon(), sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
 	},
@@ -28,6 +22,8 @@ export default defineConfig({
 			[
 				rehypeExternalLinks,
 				{
+					target: "_blank",
+					rel: ["noopener", "noreferrer"],
 					content: { type: "text", value: " ↗" },
 				},
 			],

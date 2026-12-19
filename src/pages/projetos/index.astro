@@ -1,61 +1,14 @@
 ---
+import { getCollection } from "astro:content";
+
 import PageLayout from "@/layouts/PageLayout.astro";
-import { AUTHOR } from "@/consts";
+import { AUTHOR, REPOSITORY } from "@/consts";
 
 const title = "Projetos";
 const description =
 	"Explore projetos práticos construídos com JavaScript puro — sem frameworks, apenas código limpo e funcional";
 
-const projects = [
-	{
-		title: "Modal Acessível",
-		description:
-			"Um componente de modal completo com trap focus, navegação por teclado e suporte a leitores de tela. Zero dependências.",
-		tags: ["DOM", "Acessibilidade", "Eventos"],
-		difficulty: "Intermediário",
-		status: "soon",
-	},
-	{
-		title: "Infinite Scroll",
-		description:
-			"Implementação de scroll infinito usando Intersection Observer API. Carregamento lazy de conteúdo com performance otimizada.",
-		tags: ["Intersection Observer", "Performance", "Async"],
-		difficulty: "Intermediário",
-		status: "soon",
-	},
-	{
-		title: "Router SPA",
-		description:
-			"Um router client-side minimalista usando History API. Navegação sem reload com suporte a parâmetros dinâmicos.",
-		tags: ["History API", "SPA", "Routing"],
-		difficulty: "Avançado",
-		status: "soon",
-	},
-	{
-		title: "Drag & Drop",
-		description:
-			"Sistema de drag and drop nativo com reordenação de listas, múltiplas zonas de drop e feedback visual.",
-		tags: ["Drag API", "DOM", "UX"],
-		difficulty: "Intermediário",
-		status: "soon",
-	},
-	{
-		title: "Form Validator",
-		description:
-			"Validação de formulários em tempo real com mensagens de erro customizadas e suporte a regex patterns.",
-		tags: ["Forms", "Validação", "UX"],
-		difficulty: "Iniciante",
-		status: "soon",
-	},
-	{
-		title: "Dark Mode Toggle",
-		description:
-			"Implementação de tema escuro com persistência em localStorage e respeito às preferências do sistema.",
-		tags: ["CSS Variables", "localStorage", "Media Queries"],
-		difficulty: "Iniciante",
-		status: "soon",
-	},
-];
+const projects = (await getCollection("projects")).map(({ data }) => data);
 
 const categories = [
 	{
@@ -80,7 +33,7 @@ const categories = [
 	},
 ];
 
-const difficultyColors: Record<string, string> = {
+const difficultyColors: Record<(typeof projects)[number]["difficulty"], string> = {
 	Iniciante: "bg-green-100 text-green-700",
 	Intermediário: "bg-amber-100 text-amber-700",
 	Avançado: "bg-red-100 text-red-700",
@@ -88,7 +41,6 @@ const difficultyColors: Record<string, string> = {
 ---
 
 <PageLayout title={title} description={description}>
-
 	<section class="relative py-12">
 		<div class="absolute inset-0 -z-10">
 			<div
@@ -190,10 +142,9 @@ const difficultyColors: Record<string, string> = {
 
 		<div class="mt-8 grid gap-6 sm:grid-cols-2">
 			{
-				projects.map((project, index) => (
+				projects.map((project) => (
 					<article
 						class="group relative overflow-hidden rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-amber-200 hover:shadow-lg"
-						style={`animation-delay: ${index * 50}ms`}
 					>
 						{/* Coming Soon Overlay */}
 						<div class="absolute inset-0 z-10 flex items-center justify-center bg-white/60 opacity-0 backdrop-blur-[2px] transition-opacity group-hover:opacity-100">
@@ -241,7 +192,7 @@ const difficultyColors: Record<string, string> = {
 				gostaria de ver implementado em VanillaJS, entre em contato.
 			</p>
 			<a
-				href={AUTHOR.GITHUB}
+				href={`${REPOSITORY}/issues/new`}
 				target="_blank"
 				rel="noopener noreferrer"
 				class="mt-6 inline-flex items-center gap-2 rounded-lg border-2 border-gray-200 px-5 py-2.5 font-medium text-gray-700 transition-all hover:border-amber-300 hover:bg-amber-50"
@@ -261,7 +212,7 @@ const difficultyColors: Record<string, string> = {
 			Enquanto os projetos não chegam, que tal explorar os artigos?
 		</p>
 		<a
-			href="/"
+			href="/blog/"
 			class="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-3 font-semibold text-gray-900 shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/30"
 		>
 			Ler Artigos

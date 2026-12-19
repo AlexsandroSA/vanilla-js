@@ -1,37 +1,27 @@
 ---
-import { getCollection } from "astro:content";
-import { slugify } from "@/utils/slugify";
 import Tag from "@/components/Tag.astro";
+import type { TagSummary } from "@/utils/posts";
 
-const allPosts = await getCollection("blog");
-const allTags = allPosts.map((tag) => tag.data.tags).flat();
+interface Props {
+	tags: TagSummary[];
+	showCount?: boolean;
+	limit?: number;
+}
 
-const processedTags = allTags.reduce((acc, tag) => {
-	const value = acc[tag] || 0;
-	const pTags = {
-		...acc,
-		[tag]: value + 1,
-	};
-
-	const sortedTags = Object.fromEntries(
-		Object.entries(pTags).sort((a, b) => b[1] - a[1]),
-	);
-
-	return sortedTags;
-}, {});
-
-const { showCount, displayNumber } = Astro.props;
+const { tags, showCount = false, limit } = Astro.props;
+const visibleTags = limit === undefined ? tags : tags.slice(0, limit);
 ---
 
-<div class="flex flex-wrap items-center gap-4 text-xs">
+<ul class="flex flex-wrap items-center gap-4 text-xs" role="list">
 	{
-		Object.entries(processedTags)
-			.map(([key, val]) => (
+		visibleTags.map(({ slug, label, count }) => (
+			<li class="flex">
 				<Tag
-					url={`/tags/${slugify(key)}`}
-					text={`${showCount && `(${val})`} ${slugify(key)} `}
+					url={`/tags/${slug}/`}
+					label={label}
+					count={showCount ? count : undefined}
 				/>
-			))
-			.slice(0, displayNumber)
+			</li>
+		))
 	}
-</div>
+</ul>

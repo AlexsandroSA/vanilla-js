@@ -1,12 +1,12 @@
 ---
 isDraft: false
 title: "Algoritmos e estruturas de dados: Fila"
-description: "Fila uma estrutura de dados do tipo LIFO (last-in first-out), onde o último elemento a ser inserido, será o primeiro a ser retirado"
-tags: ["Javascript", "Algoritmos", "Estruturas de Dados"]
+description: "Fila é uma estrutura de dados do tipo FIFO (first-in first-out), onde o primeiro elemento a ser inserido será o primeiro a ser retirado."
+tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-09
 image:
-  src: "/assets/posts/algoritmos-e-estrutura-de-dados-fila.webp"
-  alt: "Uma pilha de pratos fazendo referência a estrutura de dados do tipo FIFO (First-In-First-Out)"
+  src: "../../assets/posts/algoritmos-e-estrutura-de-dados-fila.webp"
+  alt: "Uma fila de pessoas fazendo referência à estrutura de dados do tipo FIFO (first-in first-out)"
 ---
 
 São estruturas de dados do tipo FIFO (first-in first-out), onde o primeiro elemento a ser inserido, será o primeiro a ser retirado, ou seja, adiciona-se itens no fim e remove-se do início.

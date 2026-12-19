@@ -2,11 +2,11 @@
 isDraft: false
 title: "Algoritmos e estruturas de dados: A base da programação"
 description: "Tudo o que você precisa saber sobre algoritmos e estrutura de dados"
-tags: ["Javascript", "Algoritmos", "Estruturas de Dados"]
+tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-01
 image:
-  src: "/assets/posts/algoritmos-e-estrutura-de-dados.webp"
-  alt: ""
+  src: "../../assets/posts/algoritmos-e-estrutura-de-dados.webp"
+  alt: "Ilustração de um edifício monolítico em um deserto ao entardecer, com um planeta ao fundo, simbolizando as bases da programação"
 ---
 
 No mundo da programação, dois conceitos são fundamentais: algoritmos e estruturas de dados. Eles são como os ingredientes e a receita de um bolo: essenciais para o resultado final.

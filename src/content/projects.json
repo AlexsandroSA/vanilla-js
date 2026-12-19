@@ -1,0 +1,50 @@
+[
+  {
+    "id": "modal-acessivel",
+    "title": "Modal Acessível",
+    "description": "Um componente de modal completo com trap focus, navegação por teclado e suporte a leitores de tela. Zero dependências.",
+    "tags": ["DOM", "Acessibilidade", "Eventos"],
+    "difficulty": "Intermediário",
+    "status": "soon"
+  },
+  {
+    "id": "infinite-scroll",
+    "title": "Infinite Scroll",
+    "description": "Implementação de scroll infinito usando Intersection Observer API. Carregamento lazy de conteúdo com performance otimizada.",
+    "tags": ["Intersection Observer", "Performance", "Async"],
+    "difficulty": "Intermediário",
+    "status": "soon"
+  },
+  {
+    "id": "router-spa",
+    "title": "Router SPA",
+    "description": "Um router client-side minimalista usando History API. Navegação sem reload com suporte a parâmetros dinâmicos.",
+    "tags": ["History API", "SPA", "Routing"],
+    "difficulty": "Avançado",
+    "status": "soon"
+  },
+  {
+    "id": "drag-and-drop",
+    "title": "Drag & Drop",
+    "description": "Sistema de drag and drop nativo com reordenação de listas, múltiplas zonas de drop e feedback visual.",
+    "tags": ["Drag API", "DOM", "UX"],
+    "difficulty": "Intermediário",
+    "status": "soon"
+  },
+  {
+    "id": "form-validator",
+    "title": "Form Validator",
+    "description": "Validação de formulários em tempo real com mensagens de erro customizadas e suporte a regex patterns.",
+    "tags": ["Forms", "Validação", "UX"],
+    "difficulty": "Iniciante",
+    "status": "soon"
+  },
+  {
+    "id": "dark-mode-toggle",
+    "title": "Dark Mode Toggle",
+    "description": "Implementação de tema escuro com persistência em localStorage e respeito às preferências do sistema.",
+    "tags": ["CSS Variables", "localStorage", "Media Queries"],
+    "difficulty": "Iniciante",
+    "status": "soon"
+  }
+]

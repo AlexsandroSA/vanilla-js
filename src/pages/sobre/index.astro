@@ -1,37 +1,13 @@
 ---
+import { getCollection } from "astro:content";
+
 import PageLayout from "@/layouts/PageLayout.astro";
-import { AUTHOR } from "@/consts";
 
 const title = "Sobre o VanillaJS";
 const description =
 	"Aventure-se no mundo do JavaScript puro e descubra a verdadeira essência da linguagem que move a web";
 
-const features = [
-	{
-		title: "Fundamentos Sólidos",
-		description:
-			"Domine os conceitos essenciais do JavaScript: closures, prototypes, event loop, hoisting e muito mais. Entenda como a linguagem funciona por baixo dos panos.",
-		icon: "📚",
-	},
-	{
-		title: "Web APIs em Ação",
-		description:
-			"Explore o poder das APIs nativas do navegador: DOM manipulation, Fetch API, Web Storage, IntersectionObserver, e outras ferramentas poderosas.",
-		icon: "⚡",
-	},
-	{
-		title: "Boas Práticas",
-		description:
-			"Aprenda padrões de projeto, clean code, performance optimization e técnicas que tornarão seu código mais legível, manutenível e eficiente.",
-		icon: "✨",
-	},
-	{
-		title: "Projetos Reais",
-		description:
-			"Construa aplicações do zero usando apenas JavaScript puro. De componentes interativos a SPAs completas, sem dependências externas.",
-		icon: "🚀",
-	},
-];
+const features = (await getCollection("features")).map(({ data }) => data);
 ---
 
 <PageLayout title={title} description={description}>
@@ -96,10 +72,9 @@ const features = [
 
 		<div class="mt-10 grid gap-6 sm:grid-cols-2">
 			{
-				features.map((feature, index) => (
+				features.map((feature) => (
 					<article
 						class="group relative overflow-hidden rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-amber-200 hover:shadow-lg"
-						style={`animation-delay: ${index * 100}ms`}
 					>
 						<div class="absolute -right-6 -top-6 text-7xl opacity-10 transition-transform duration-500 group-hover:scale-125 group-hover:opacity-20">
 							{feature.icon}
@@ -172,7 +147,7 @@ const features = [
 
 		<div class="mt-8 flex flex-wrap justify-center gap-4">
 			<a
-				href="/blog"
+				href="/blog/"
 				class="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-3 font-semibold text-gray-900 shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/30"
 			>
 				Ver Artigos
@@ -181,7 +156,7 @@ const features = [
 				</svg>
 			</a>
 			<a
-				href="/projetos"
+				href="/projetos/"
 				class="inline-flex items-center gap-2 rounded-lg border-2 border-gray-200 px-6 py-3 font-semibold text-gray-700 transition-all hover:border-amber-300 hover:bg-amber-50"
 			>
 				Ver Projetos

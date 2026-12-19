@@ -5,7 +5,8 @@
     "description": "Um componente de modal completo com trap focus, navegação por teclado e suporte a leitores de tela. Zero dependências.",
     "tags": ["DOM", "Acessibilidade", "Eventos"],
     "difficulty": "Intermediário",
-    "status": "soon"
+    "status": "soon",
+    "number": 1
   },
   {
     "id": "infinite-scroll",
@@ -13,7 +14,8 @@
     "description": "Implementação de scroll infinito usando Intersection Observer API. Carregamento lazy de conteúdo com performance otimizada.",
     "tags": ["Intersection Observer", "Performance", "Async"],
     "difficulty": "Intermediário",
-    "status": "soon"
+    "status": "soon",
+    "number": 2
   },
   {
     "id": "router-spa",
@@ -21,7 +23,8 @@
     "description": "Um router client-side minimalista usando History API. Navegação sem reload com suporte a parâmetros dinâmicos.",
     "tags": ["History API", "SPA", "Routing"],
     "difficulty": "Avançado",
-    "status": "soon"
+    "status": "soon",
+    "number": 3
   },
   {
     "id": "drag-and-drop",
@@ -29,7 +32,8 @@
     "description": "Sistema de drag and drop nativo com reordenação de listas, múltiplas zonas de drop e feedback visual.",
     "tags": ["Drag API", "DOM", "UX"],
     "difficulty": "Intermediário",
-    "status": "soon"
+    "status": "soon",
+    "number": 4
   },
   {
     "id": "form-validator",
@@ -37,7 +41,8 @@
     "description": "Validação de formulários em tempo real com mensagens de erro customizadas e suporte a regex patterns.",
     "tags": ["Forms", "Validação", "UX"],
     "difficulty": "Iniciante",
-    "status": "soon"
+    "status": "soon",
+    "number": 5
   },
   {
     "id": "dark-mode-toggle",
@@ -45,6 +50,7 @@
     "description": "Implementação de tema escuro com persistência em localStorage e respeito às preferências do sistema.",
     "tags": ["CSS Variables", "localStorage", "Media Queries"],
     "difficulty": "Iniciante",
-    "status": "soon"
+    "status": "soon",
+    "number": 6
   }
 ]

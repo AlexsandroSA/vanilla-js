@@ -1,0 +1,26 @@
+---
+interface Props {
+	index: string;
+	title: string;
+	href?: string;
+	linkLabel?: string;
+	id?: string;
+}
+
+const { index, title, href, linkLabel = "todos", id } = Astro.props;
+---
+
+<header class="flex items-baseline justify-between border-b border-line pb-4">
+	<h2 id={id} class="text-lg font-bold text-fg">
+		<span class="mr-2 text-accent">{index}/</span>
+		{title}
+	</h2>
+	{href && (
+		<a
+			href={href}
+			class="text-xs text-muted transition-colors hover:text-accent"
+		>
+			{linkLabel} →
+		</a>
+	)}
+</header>

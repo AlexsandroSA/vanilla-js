@@ -22,6 +22,8 @@ const blog = defineCollection({
 const projects = defineCollection({
 	loader: file("./src/content/projects.json"),
 	schema: z.object({
+		/** Stable challenge number, shown as #001. */
+		number: z.number().int().positive(),
 		title: z.string().min(1),
 		description: z.string().min(1),
 		tags: z.array(z.string()),

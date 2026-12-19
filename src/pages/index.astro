@@ -1,45 +1,67 @@
 ---
+import { getCollection } from "astro:content";
+
 import PageLayout from "@/layouts/PageLayout.astro";
-import Hero from "@/components/Hero.astro";
-import TagCloud from "@/components/TagCloud.astro";
-import PostList from "@/components/PostList.astro";
-import { SITE } from "@/consts";
+import HomeHero from "@/components/home/HomeHero.astro";
+import SectionHeading from "@/components/home/SectionHeading.astro";
+import ArticleRow from "@/components/home/ArticleRow.astro";
+import ChallengeCard from "@/components/home/ChallengeCard.astro";
 import { getPublishedPosts } from "@/utils/collections";
-import { collectTags } from "@/utils/posts";
 
 const posts = await getPublishedPosts();
-const tags = collectTags(posts);
-const recentPosts = posts.slice(0, SITE.POSTS_PER_PAGE);
+const projects = (await getCollection("projects")).toSorted(
+	(a, b) => a.data.number - b.data.number,
+);
+
+const recentPosts = posts.slice(0, 4);
+const featuredProjects = projects.slice(0, 4);
+
+const stats = [
+	{ value: posts.length, label: "artigos" },
+	{ value: projects.length, label: "desafios" },
+	{ value: 0, label: "dependências" },
+];
 ---
 
 <PageLayout
 	title="Home"
 	description="JavaScript sem amarras, sem dependências. Aventure-se no mundo do VanillaJS e descubra a verdadeira essência da linguagem que move a web."
 >
-	<Hero
-		title="Desvendando o JavaScript"
-		description="Sem amarras, sem dependências. Aventure-se no mundo do VanillaJS e descubra a verdadeira essência da linguagem que move a web."
-	/>
+	<HomeHero stats={stats} />
 
-	<nav aria-label="Tags">
-		<TagCloud tags={tags} showCount />
-	</nav>
+	<div class="grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
+		<section aria-labelledby="recent-title">
+			<SectionHeading
+				id="recent-title"
+				index="01"
+				title="Artigos recentes"
+				href="/blog/"
+			/>
+			<ul role="list">
+				{recentPosts.map((post) => (
+					<ArticleRow post={post} />
+				))}
+			</ul>
+		</section>
 
-	<section class="mx-auto" aria-labelledby="recent-title">
-		<header class="my-4 flex items-baseline justify-between">
-			<h2 id="recent-title" class="text-2xl font-bold text-gray-900">
-				Recentes
-			</h2>
-			{posts.length > recentPosts.length && (
-				<a
-					href="/blog/"
-					class="text-sm font-medium text-amber-800 hover:text-amber-700"
-				>
-					Ver todos →
-				</a>
-			)}
-		</header>
-
-		<PostList posts={recentPosts} />
-	</section>
+		<section aria-labelledby="challenges-title">
+			<SectionHeading
+				id="challenges-title"
+				index="02"
+				title="Desafios"
+				href="/projetos/"
+			/>
+			<ul role="list" class="mt-6 grid gap-3 sm:grid-cols-2">
+				{featuredProjects.map(({ data }) => (
+					<ChallengeCard
+						number={data.number}
+						title={data.title}
+						difficulty={data.difficulty}
+						status={data.status}
+						href="/projetos/"
+					/>
+				))}
+			</ul>
+		</section>
+	</div>
 </PageLayout>

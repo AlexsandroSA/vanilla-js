@@ -1,0 +1,35 @@
+---
+import DifficultyBadge from "./DifficultyBadge.astro";
+
+interface Props {
+	number: number;
+	title: string;
+	difficulty: "Iniciante" | "Intermediário" | "Avançado";
+	status: "soon" | "wip" | "done";
+	href: string;
+}
+
+const { number, title, difficulty, status, href } = Astro.props;
+
+const action = { soon: "Em breve", wip: "Em andamento", done: "Resolver" }[
+	status
+];
+---
+
+<li class="group relative flex flex-col justify-between gap-5 border border-line bg-surface p-4 transition-colors hover:border-accent">
+	<div>
+		<p class="text-xs text-accent">#{String(number).padStart(3, "0")}</p>
+		<h3 class="mt-3 text-sm font-bold text-fg">
+			<a href={href} class="after:absolute after:inset-0 after:content-['']">
+				{title}
+			</a>
+		</h3>
+	</div>
+	<div class="flex items-center justify-between">
+		<DifficultyBadge difficulty={difficulty} />
+		<span class="text-xs font-bold text-accent">
+			{action}
+			{status === "done" && <span aria-hidden="true">→</span>}
+		</span>
+	</div>
+</li>

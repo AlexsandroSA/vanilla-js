@@ -2,6 +2,10 @@
 
 Contribuições são bem-vindas: correções, novos artigos ou melhorias no site.
 
+## Tem uma ideia?
+
+Sugestões de artigos, desafios e melhorias entram por uma [issue de sugestão](https://github.com/AlexsandroSA/vanilla-js/issues/new?template=sugestao.yml). Pode ser só a ideia; não precisa implementar.
+
 ## Ambiente
 
 - Node.js (versão em [`.nvmrc`](.nvmrc); mínimo indicado em `engines` no `package.json`)

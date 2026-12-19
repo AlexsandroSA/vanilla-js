@@ -127,6 +127,6 @@ Este projeto está licenciado sob a licença **MIT**. Veja o arquivo [LICENSE](L
 
 ---
 
-💡 _Dúvidas ou sugestões? Abra uma [issue](https://github.com/AlexsandroSA/vanilla-js/issues)!_
+💡 _Dúvidas ou sugestões? Abra uma [issue](https://github.com/AlexsandroSA/vanilla-js/issues/new?template=sugestao.yml)!_
 
 </div>

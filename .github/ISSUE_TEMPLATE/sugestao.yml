@@ -1,0 +1,71 @@
+name: Sugestão de ideia
+description: Sugira um artigo, um desafio prático ou uma melhoria para o site
+title: "[Ideia] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar a melhorar o VanillaJS! Quanto mais concreta a ideia, mais fácil ela entra na fila.
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de ideia
+      options:
+        - Artigo
+        - Desafio prático
+        - Melhoria no site
+        - Outro
+    validations:
+      required: true
+
+  - type: input
+    id: titulo
+    attributes:
+      label: Em uma frase
+      description: Como você resumiria a ideia?
+      placeholder: "Ex.: Desafio de debounce do zero"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descricao
+    attributes:
+      label: Descreva a ideia
+      description: O que o artigo, desafio ou melhoria deveria cobrir?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que seria útil
+      description: Que problema isso resolve ou o que a pessoa aprenderia?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: nivel
+    attributes:
+      label: Nível (para artigos e desafios)
+      options:
+        - Iniciante
+        - Intermediário
+        - Avançado
+        - Não se aplica
+
+  - type: input
+    id: referencias
+    attributes:
+      label: Referências
+      description: MDN, especificações, artigos ou exemplos relacionados (opcional).
+
+  - type: checkboxes
+    id: confirmacoes
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Procurei nas [issues abertas](https://github.com/AlexsandroSA/vanilla-js/issues) e não encontrei uma ideia igual.
+          required: true
+        - label: Posso ajudar a escrever ou implementar (opcional).

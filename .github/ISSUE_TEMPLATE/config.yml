@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Como contribuir
+    url: https://github.com/AlexsandroSA/vanilla-js/blob/main/CONTRIBUTING.md
+    about: Veja o fluxo de contribuição antes de abrir um PR.

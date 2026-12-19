@@ -58,7 +58,9 @@ export const filterByTag = <T extends PostLike>(
 	posts: readonly T[],
 	tagSlug: string,
 ): T[] =>
-	posts.filter((post) => post.data.tags.some((tag) => slugify(tag) === tagSlug));
+	posts.filter((post) =>
+		post.data.tags.some((tag) => slugify(tag) === tagSlug),
+	);
 
 /** Estimated reading time in whole minutes (minimum 1). */
 export const getReadingTime = (

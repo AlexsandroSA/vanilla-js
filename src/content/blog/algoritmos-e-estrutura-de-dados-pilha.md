@@ -86,5 +86,5 @@ Use uma pilha quando a ordem de processamento exigir que o último elemento adic
 Por último, e não menos importante deixo aqui um vídeo do canal [Programação Dinâmica](https://www.youtube.com/@pgdinamica) no youtube sobre Pilha | Estruturas de Dados
 
 <div class="aspect-2/1"> 
-<iframe width="100%" height="400px" src="https://www.youtube.com/embed/YETRHzwrrvo?si=74cabwTzFv1Ljskb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" height="400px" src="https://www.youtube-nocookie.com/embed/YETRHzwrrvo?si=74cabwTzFv1Ljskb" title="Vídeo: Pilha | Estruturas de Dados (Programação Dinâmica)" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>

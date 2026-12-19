@@ -13,15 +13,13 @@ const visibleTags = limit === undefined ? tags : tags.slice(0, limit);
 ---
 
 <ul class="flex flex-wrap items-center gap-4 text-xs" role="list">
-	{
-		visibleTags.map(({ slug, label, count }) => (
-			<li class="flex">
-				<Tag
-					url={`/tags/${slug}/`}
-					label={label}
-					count={showCount ? count : undefined}
-				/>
-			</li>
-		))
-	}
+	{visibleTags.map(({ slug, label, count }) => (
+		<li class="flex">
+			<Tag
+				url={`/tags/${slug}/`}
+				label={label}
+				count={showCount ? count : undefined}
+			/>
+		</li>
+	))}
 </ul>

@@ -39,7 +39,7 @@ Hoje, o JavaScript é uma linguagem onipresente, utilizada em diversas áreas:
 
 ### Conclusão
 
-O JavaScript continua a evoluir, com novas versões do [ECMAScript](/blog/a-evolucao-do-javascript) sendo lançadas regularmente.
+O JavaScript continua a evoluir, com novas versões do [ECMAScript](/blog/a-evolucao-do-javascript/) sendo lançadas regularmente.
 
 A linguagem se mantém relevante e adaptável, acompanhando as tendências do desenvolvimento de software.
 

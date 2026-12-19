@@ -13,27 +13,21 @@ const features = (await getCollection("features")).map(({ data }) => data);
 <PageLayout title={title} description={description}>
 	<section class="relative py-12">
 		<div class="absolute inset-0 -z-10">
-			<div
-				class="absolute right-0 top-0 h-64 w-64 rounded-full bg-amber-100 opacity-50 blur-3xl"
-			>
-			</div>
-			<div
-				class="absolute bottom-0 left-0 h-48 w-48 rounded-full bg-yellow-100 opacity-40 blur-3xl"
-			>
-			</div>
+			<div class="absolute right-0 top-0 h-64 w-64 rounded-full bg-amber-100 opacity-50 blur-3xl"></div>
+			<div class="absolute bottom-0 left-0 h-48 w-48 rounded-full bg-yellow-100 opacity-40 blur-3xl"></div>
 		</div>
 
 		<div class="text-center">
-			<h1
-				class="mt-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl"
-			>
+			<h1 class="mt-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
 				<span class="text-gray-400">{"{ "}</span>
 				Descubra o poder do VanillaJS
 				<span class="text-gray-400">{" }"}</span>
 			</h1>
 
 			<p class="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-				Em um mundo dominado por frameworks e bibliotecas, existe uma beleza singular em dominar a essência pura do JavaScript. Este é um espaço dedicado a quem quer ir além das abstrações.
+				Em um mundo dominado por frameworks e bibliotecas, existe uma beleza
+				singular em dominar a essência pura do JavaScript. Este é um espaço
+				dedicado a quem quer ir além das abstrações.
 			</p>
 		</div>
 	</section>
@@ -71,25 +65,19 @@ const features = (await getCollection("features")).map(({ data }) => data);
 		</h2>
 
 		<div class="mt-10 grid gap-6 sm:grid-cols-2">
-			{
-				features.map((feature) => (
-					<article
-						class="group relative overflow-hidden rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-amber-200 hover:shadow-lg"
-					>
-						<div class="absolute -right-6 -top-6 text-7xl opacity-10 transition-transform duration-500 group-hover:scale-125 group-hover:opacity-20">
-							{feature.icon}
-						</div>
+			{features.map((feature) => (
+				<article class="group relative overflow-hidden rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:border-amber-200 hover:shadow-lg">
+					<div class="absolute -right-6 -top-6 text-7xl opacity-10 transition-transform duration-500 group-hover:scale-125 group-hover:opacity-20">
+						{feature.icon}
+					</div>
 
-						<span class="mb-4 inline-block text-4xl">{feature.icon}</span>
+					<span class="mb-4 inline-block text-4xl">{feature.icon}</span>
 
-						<h3 class="text-xl font-semibold text-gray-900">
-							{feature.title}
-						</h3>
+					<h3 class="text-xl font-semibold text-gray-900">{feature.title}</h3>
 
-						<p class="mt-2 text-gray-600">{feature.description}</p>
-					</article>
-				))
-			}
+					<p class="mt-2 text-gray-600">{feature.description}</p>
+				</article>
+			))}
 		</div>
 	</section>
 
@@ -103,7 +91,8 @@ const features = (await getCollection("features")).map(({ data }) => data);
 				</h2>
 
 				<blockquote class="mt-6 text-xl italic text-gray-700">
-					"Primeiro, aprenda a fazer sem frameworks. Depois, use-os para ir mais rápido — não para esconder o que você não entende."
+					"Primeiro, aprenda a fazer sem frameworks. Depois, use-os para ir mais
+					rápido — não para esconder o que você não entende."
 				</blockquote>
 
 				<ul class="mt-8 space-y-4">
@@ -112,7 +101,8 @@ const features = (await getCollection("features")).map(({ data }) => data);
 							1
 						</span>
 						<span class="text-gray-700">
-							<strong class="text-gray-900">Entenda os fundamentos</strong> — DOM, eventos, async/await, módulos. A base que nunca muda.
+							<strong class="text-gray-900">Entenda os fundamentos</strong> —
+							DOM, eventos, async/await, módulos. A base que nunca muda.
 						</span>
 					</li>
 					<li class="flex items-start gap-3">
@@ -120,7 +110,9 @@ const features = (await getCollection("features")).map(({ data }) => data);
 							2
 						</span>
 						<span class="text-gray-700">
-							<strong class="text-gray-900">Construa coisas reais</strong> — Teoria sem prática é esquecível. Código escrito é conhecimento solidificado.
+							<strong class="text-gray-900">Construa coisas reais</strong> —
+							Teoria sem prática é esquecível. Código escrito é conhecimento
+							solidificado.
 						</span>
 					</li>
 					<li class="flex items-start gap-3">
@@ -128,7 +120,9 @@ const features = (await getCollection("features")).map(({ data }) => data);
 							3
 						</span>
 						<span class="text-gray-700">
-							<strong class="text-gray-900">Questione as abstrações</strong> — Entenda o que seu framework faz. Debugar é muito mais fácil quando você conhece a linguagem.
+							<strong class="text-gray-900">Questione as abstrações</strong> —
+							Entenda o que seu framework faz. Debugar é muito mais fácil quando
+							você conhece a linguagem.
 						</span>
 					</li>
 				</ul>
@@ -142,7 +136,8 @@ const features = (await getCollection("features")).map(({ data }) => data);
 		</h2>
 
 		<p class="mx-auto mt-4 max-w-xl text-gray-600">
-			Explore os artigos, experimente os exemplos e descubra como o JavaScript puro pode transformar a forma como você desenvolve para a web.
+			Explore os artigos, experimente os exemplos e descubra como o JavaScript
+			puro pode transformar a forma como você desenvolve para a web.
 		</p>
 
 		<div class="mt-8 flex flex-wrap justify-center gap-4">
@@ -151,8 +146,18 @@ const features = (await getCollection("features")).map(({ data }) => data);
 				class="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-6 py-3 font-semibold text-gray-900 shadow-lg shadow-amber-500/25 transition-all hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/30"
 			>
 				Ver Artigos
-				<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+				<svg
+					class="h-5 w-5"
+					fill="none"
+					stroke="currentColor"
+					viewBox="0 0 24 24"
+				>
+					<path
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						d="M17 8l4 4m0 0l-4 4m4-4H3"
+					></path>
 				</svg>
 			</a>
 			<a

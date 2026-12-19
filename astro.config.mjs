@@ -2,6 +2,7 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
+import { unified } from "@astrojs/markdown-remark";
 import icon from "astro-icon";
 import rehypeExternalLinks from "rehype-external-links";
 
@@ -16,17 +17,26 @@ export default defineConfig({
 	integrations: [icon(), sitemap()],
 	vite: {
 		plugins: [tailwindcss()],
+		build: {
+			// Never inline scripts: the CSP in vercel.json does not allow inline scripts.
+			// Returning undefined keeps Vite's default for every other asset.
+			assetsInlineLimit: (filePath) =>
+				filePath.endsWith(".js") ? false : undefined,
+		},
 	},
 	markdown: {
-		rehypePlugins: [
-			[
-				rehypeExternalLinks,
-				{
-					target: "_blank",
-					rel: ["noopener", "noreferrer"],
-					content: { type: "text", value: " ↗" },
-				},
+		// Keep the remark/rehype pipeline (Astro 7 defaults to Sätteri) for rehype plugins.
+		processor: unified({
+			rehypePlugins: [
+				[
+					rehypeExternalLinks,
+					{
+						target: "_blank",
+						rel: ["noopener", "noreferrer"],
+						content: { type: "text", value: " ↗" },
+					},
+				],
 			],
-		],
+		}),
 	},
 });

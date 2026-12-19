@@ -98,7 +98,8 @@ const applyConsent = (value: Consent) => {
 document.addEventListener("click", (event) => {
 	const target = event.target as HTMLElement | null;
 
-	const choice = target?.closest<HTMLElement>("[data-consent]")?.dataset.consent;
+	const choice =
+		target?.closest<HTMLElement>("[data-consent]")?.dataset.consent;
 	if (choice === "granted" || choice === "denied") {
 		applyConsent(choice);
 		return;
@@ -124,3 +125,6 @@ document.addEventListener("astro:page-load", () => {
 		trackPageView();
 	}
 });
+
+// Makes this file a module so `declare global` applies.
+export {};

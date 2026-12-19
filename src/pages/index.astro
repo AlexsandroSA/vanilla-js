@@ -30,16 +30,14 @@ const recentPosts = posts.slice(0, SITE.POSTS_PER_PAGE);
 			<h2 id="recent-title" class="text-2xl font-bold text-gray-900">
 				Recentes
 			</h2>
-			{
-				posts.length > recentPosts.length && (
-					<a
-						href="/blog/"
-						class="text-sm font-medium text-amber-800 hover:text-amber-700"
-					>
-						Ver todos →
-					</a>
-				)
-			}
+			{posts.length > recentPosts.length && (
+				<a
+					href="/blog/"
+					class="text-sm font-medium text-amber-800 hover:text-amber-700"
+				>
+					Ver todos →
+				</a>
+			)}
 		</header>
 
 		<PostList posts={recentPosts} />

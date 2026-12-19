@@ -53,9 +53,7 @@ const networks = [
 	class="my-12 border-t border-gray-200 pt-10"
 	aria-labelledby="share-title"
 >
-	<div
-		class="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50/50 p-8 text-center sm:p-10"
-	>
+	<div class="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50/50 p-8 text-center sm:p-10">
 		<div
 			class="flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-2xl"
 			aria-hidden="true"
@@ -73,21 +71,19 @@ const networks = [
 		</div>
 
 		<ul class="flex flex-wrap justify-center gap-3" role="list">
-			{
-				networks.map(({ name, icon, href }) => (
-					<li>
-						<a
-							href={href}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={`Compartilhar no ${name}`}
-							class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:bg-amber-100 hover:text-amber-800 hover:shadow-md motion-reduce:hover:translate-y-0"
-						>
-							<Icon name={icon} class="h-5 w-5" />
-						</a>
-					</li>
-				))
-			}
+			{networks.map(({ name, icon, href }) => (
+				<li>
+					<a
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={`Compartilhar no ${name}`}
+						class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:bg-amber-100 hover:text-amber-800 hover:shadow-md motion-reduce:hover:translate-y-0"
+					>
+						<Icon name={icon} class="h-5 w-5" />
+					</a>
+				</li>
+			))}
 		</ul>
 	</div>
 </section>

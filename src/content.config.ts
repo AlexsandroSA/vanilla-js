@@ -1,5 +1,6 @@
 import { file, glob } from "astro/loaders";
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 
 const blog = defineCollection({
 	loader: glob({ base: "./src/content/blog", pattern: "**/*.md" }),
@@ -26,7 +27,7 @@ const projects = defineCollection({
 		tags: z.array(z.string()),
 		difficulty: z.enum(["Iniciante", "Intermediário", "Avançado"]),
 		status: z.enum(["soon", "wip", "done"]),
-		url: z.string().url().optional(),
+		url: z.url().optional(),
 	}),
 });
 

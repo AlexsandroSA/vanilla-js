@@ -10,9 +10,7 @@ const { title, description, as: Heading = "h1" } = Astro.props;
 ---
 
 <div class="mx-auto my-12">
-	<Heading
-		class="text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl"
-	>
+	<Heading class="text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl">
 		{title}
 	</Heading>
 	{description && <p class="mt-2 text-lg/8 text-gray-600">{description}</p>}

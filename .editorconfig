@@ -7,7 +7,11 @@ end_of_line = lf
 indent_size = 2
 indent_style = tab
 insert_final_newline = true
-trim_trailing_whitespace = false
+trim_trailing_whitespace = true
 
-[{.*,*.md,*.json,*.toml,*.yml,}]
+[{.*,*.md,*.json,*.toml,*.yml,*.yaml}]
 indent_style = space
+
+[*.md]
+# Two trailing spaces are a hard line break in Markdown.
+trim_trailing_whitespace = false

@@ -5,40 +5,38 @@ const gaId = SITE.GA_ID;
 const enabled = import.meta.env.PROD && Boolean(gaId);
 ---
 
-{
-	enabled && (
-		<div
-			id="consent-banner"
-			data-ga-id={gaId}
-			role="region"
-			aria-label="Preferências de privacidade"
-			hidden
-			transition:persist
-			class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-gray-200 bg-white p-5 shadow-xl sm:flex sm:items-center sm:gap-6"
-		>
-			<p class="text-sm text-gray-600">
-				Usamos o Google Analytics para entender, de forma anônima, como o site
-				é utilizado. Nenhum dado é coletado sem o seu consentimento.
-			</p>
-			<div class="mt-4 flex shrink-0 gap-3 sm:mt-0">
-				<button
-					type="button"
-					data-consent="denied"
-					class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-				>
-					Recusar
-				</button>
-				<button
-					type="button"
-					data-consent="granted"
-					class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-amber-400"
-				>
-					Aceitar
-				</button>
-			</div>
+{enabled && (
+	<div
+		id="consent-banner"
+		data-ga-id={gaId}
+		role="region"
+		aria-label="Preferências de privacidade"
+		hidden
+		transition:persist
+		class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl rounded-xl border border-gray-200 bg-white p-5 shadow-xl sm:flex sm:items-center sm:gap-6"
+	>
+		<p class="text-sm text-gray-600">
+			Usamos o Google Analytics para entender, de forma anônima, como o site é
+			utilizado. Nenhum dado é coletado sem o seu consentimento.
+		</p>
+		<div class="mt-4 flex shrink-0 gap-3 sm:mt-0">
+			<button
+				type="button"
+				data-consent="denied"
+				class="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+			>
+				Recusar
+			</button>
+			<button
+				type="button"
+				data-consent="granted"
+				class="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-amber-400"
+			>
+				Aceitar
+			</button>
 		</div>
-	)
-}
+	</div>
+)}
 
 <script>
 	// No-op when the banner is not rendered (dev, or no GA ID configured).

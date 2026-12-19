@@ -29,38 +29,36 @@ const description =
 
 	<PostList posts={page.data} headingLevel="h2" />
 
-	{
-		page.lastPage > 1 && (
-			<nav
-				aria-label="Paginação"
-				class="mt-12 flex items-center justify-between text-sm font-medium"
-			>
-				{page.url.prev ? (
-					<a
-						href={page.url.prev}
-						rel="prev"
-						class="text-amber-800 hover:text-amber-700"
-					>
-						← Mais recentes
-					</a>
-				) : (
-					<span />
-				)}
-				<span class="text-gray-500">
-					Página {page.currentPage} de {page.lastPage}
-				</span>
-				{page.url.next ? (
-					<a
-						href={page.url.next}
-						rel="next"
-						class="text-amber-800 hover:text-amber-700"
-					>
-						Mais antigos →
-					</a>
-				) : (
-					<span />
-				)}
-			</nav>
-		)
-	}
+	{page.lastPage > 1 && (
+		<nav
+			aria-label="Paginação"
+			class="mt-12 flex items-center justify-between text-sm font-medium"
+		>
+			{page.url.prev ? (
+				<a
+					href={page.url.prev}
+					rel="prev"
+					class="text-amber-800 hover:text-amber-700"
+				>
+					← Mais recentes
+				</a>
+			) : (
+				<span />
+			)}
+			<span class="text-gray-500">
+				Página {page.currentPage} de {page.lastPage}
+			</span>
+			{page.url.next ? (
+				<a
+					href={page.url.next}
+					rel="next"
+					class="text-amber-800 hover:text-amber-700"
+				>
+					Mais antigos →
+				</a>
+			) : (
+				<span />
+			)}
+		</nav>
+	)}
 </PageLayout>

@@ -17,9 +17,7 @@ const isActive = (href: string) => {
 };
 ---
 
-<header
-	class="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-md"
->
+<header class="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-md">
 	<nav aria-label="Navegação principal" class="mx-auto max-w-4xl">
 		<div class="flex items-center justify-between px-4 py-3">
 			<a
@@ -31,47 +29,43 @@ const isActive = (href: string) => {
 			</a>
 
 			<ul class="hidden items-center gap-1 sm:flex" role="list">
-				{
-					navLinks.map(({ href, label, icon }) => (
-						<li>
-							<a
-								href={href}
-								class:list={[
-									"flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200",
-									isActive(href)
-										? "bg-amber-100 text-amber-800"
-										: "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
-								]}
-								aria-current={isActive(href) ? "page" : undefined}
-							>
-								<Icon class="h-4 w-4" name={icon} />
-								{label}
-							</a>
-						</li>
-					))
-				}
+				{navLinks.map(({ href, label, icon }) => (
+					<li>
+						<a
+							href={href}
+							class:list={[
+								"flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all duration-200",
+								isActive(href)
+									? "bg-amber-100 text-amber-800"
+									: "text-gray-600 hover:bg-gray-100 hover:text-gray-900",
+							]}
+							aria-current={isActive(href) ? "page" : undefined}
+						>
+							<Icon class="h-4 w-4" name={icon} />
+							{label}
+						</a>
+					</li>
+				))}
 			</ul>
 
 			<ul class="flex items-center gap-2 sm:hidden" role="list">
-				{
-					navLinks.map(({ href, label, icon }) => (
-						<li>
-							<a
-								href={href}
-								class:list={[
-									"flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200",
-									isActive(href)
-										? "bg-amber-100 text-amber-800"
-										: "text-gray-600 hover:bg-gray-100",
-								]}
-								aria-current={isActive(href) ? "page" : undefined}
-								aria-label={label}
-							>
-								<Icon class="h-5 w-5" name={icon} />
-							</a>
-						</li>
-					))
-				}
+				{navLinks.map(({ href, label, icon }) => (
+					<li>
+						<a
+							href={href}
+							class:list={[
+								"flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200",
+								isActive(href)
+									? "bg-amber-100 text-amber-800"
+									: "text-gray-600 hover:bg-gray-100",
+							]}
+							aria-current={isActive(href) ? "page" : undefined}
+							aria-label={label}
+						>
+							<Icon class="h-5 w-5" name={icon} />
+						</a>
+					</li>
+				))}
 			</ul>
 		</div>
 	</nav>

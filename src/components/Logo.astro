@@ -12,8 +12,14 @@ const sizeClasses = {
 };
 ---
 
-<span class:list={["font-bold tracking-tight", sizeClasses[size]]}>
-	<span class="text-gray-900">Vanilla</span><span
-		class="ml-0.5 rounded-md bg-amber-400 px-1.5 py-0.5 text-amber-900">JS</span
-	>
+<span
+	class:list={[
+		"inline-flex items-baseline font-bold tracking-tight",
+		sizeClasses[size],
+	]}
+>
+	<span class="text-gray-900">Vanilla</span>
+	<span class="ml-0.5 rounded-md bg-amber-400 px-1.5 py-0.5 text-amber-900">
+		JS
+	</span>
 </span>

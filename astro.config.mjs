@@ -26,6 +26,7 @@ export default defineConfig({
 		},
 	},
 	markdown: {
+		shikiConfig: { theme: "github-dark-default" },
 		// Keep the remark/rehype pipeline (Astro 7 defaults to Sätteri) for rehype plugins.
 		processor: unified({
 			rehypePlugins: [

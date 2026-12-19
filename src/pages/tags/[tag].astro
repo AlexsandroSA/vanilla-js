@@ -3,7 +3,7 @@ import type { GetStaticPaths } from "astro";
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/Hero.astro";
-import PostList from "@/components/PostList.astro";
+import ArticleRow from "@/components/home/ArticleRow.astro";
 import { getPublishedPosts, type Post } from "@/utils/collections";
 import { collectTags, filterByTag } from "@/utils/posts";
 
@@ -28,7 +28,11 @@ const description = `Artigos, dicas e tutoriais sobre ${label}.`;
 <PageLayout title={`Tag #${label}`} description={description}>
 	<Hero title={`#${label}`} description={description} />
 
-	<section class="mt-12">
-		<PostList posts={posts} headingLevel="h2" />
+	<section>
+		<ul role="list">
+			{posts.map((post) => (
+				<ArticleRow post={post} headingLevel="h2" />
+			))}
+		</ul>
 	</section>
 </PageLayout>

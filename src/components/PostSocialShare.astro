@@ -49,28 +49,18 @@ const networks = [
 ];
 ---
 
-<section
-	class="my-12 border-t border-gray-200 pt-10"
-	aria-labelledby="share-title"
->
-	<div class="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-amber-50 to-yellow-50/50 p-8 text-center sm:p-10">
-		<div
-			class="flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-2xl"
-			aria-hidden="true"
-		>
-			🚀
-		</div>
-
+<section class="my-12 border-t border-line pt-10" aria-labelledby="share-title">
+	<div class="flex flex-col gap-5 border border-line bg-surface p-6 sm:p-8">
 		<div>
-			<h2 id="share-title" class="text-xl font-bold text-gray-900">
-				Gostou do conteúdo?
+			<h2 id="share-title" class="text-lg font-bold text-fg">
+				<span class="mr-2 text-accent">//</span>Gostou do conteúdo?
 			</h2>
-			<p class="mt-2 text-gray-600">
-				Compartilhe com outros desenvolvedores e ajude a espalhar conhecimento!
+			<p class="mt-2 text-sm text-muted">
+				Compartilhe com outros desenvolvedores e ajude a espalhar conhecimento.
 			</p>
 		</div>
 
-		<ul class="flex flex-wrap justify-center gap-3" role="list">
+		<ul class="flex flex-wrap gap-3" role="list">
 			{networks.map(({ name, icon, href }) => (
 				<li>
 					<a
@@ -78,7 +68,7 @@ const networks = [
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label={`Compartilhar no ${name}`}
-						class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-500 shadow-xs transition-all hover:-translate-y-0.5 hover:border-amber-300 hover:bg-amber-100 hover:text-amber-800 hover:shadow-md motion-reduce:hover:translate-y-0"
+						class="inline-flex size-11 items-center justify-center border border-line text-muted transition-colors hover:border-accent hover:text-accent"
 					>
 						<Icon name={icon} class="h-5 w-5" />
 					</a>

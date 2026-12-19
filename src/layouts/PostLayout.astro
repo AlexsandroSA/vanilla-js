@@ -45,13 +45,13 @@ const ogImage = await getImage({
 	<div transition:animate="fade">
 		<article>
 			<h1
-				class="mt-6 text-3xl leading-tight font-bold tracking-tight text-gray-900 sm:text-4xl lg:text-5xl"
+				class="mt-6 text-3xl leading-tight font-extrabold tracking-tight text-fg sm:text-4xl lg:text-5xl"
 				transition:animate="slide"
 			>
 				{title}
 			</h1>
 
-			<p class="mt-4 text-lg text-gray-600" transition:animate="slide">
+			<p class="mt-4 text-base/7 text-muted" transition:animate="slide">
 				{description}
 			</p>
 
@@ -63,7 +63,7 @@ const ogImage = await getImage({
 				/>
 			</div>
 
-			<figure class="mt-8 mb-12 overflow-hidden rounded-xl">
+			<figure class="mt-8 mb-12 overflow-hidden border border-line">
 				<Image
 					transition:name={`post-image-${id}`}
 					src={image.src}
@@ -72,7 +72,7 @@ const ogImage = await getImage({
 					sizes="(min-width: 896px) 864px, 100vw"
 					loading="eager"
 					fetchpriority="high"
-					class="aspect-2/1 w-full rounded-xl bg-gray-100 object-cover shadow-lg"
+					class="aspect-2/1 w-full bg-surface object-cover"
 				/>
 			</figure>
 

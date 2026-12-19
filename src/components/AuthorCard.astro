@@ -13,18 +13,18 @@ const { date, updatedDate, readingTime } = Astro.props;
 
 <div class="flex items-center gap-4">
 	<div
-		class="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-lg font-bold text-white shadow-md"
+		class="flex size-12 items-center justify-center border border-accent text-lg font-bold text-accent"
 		aria-hidden="true"
 	>
 		{AUTHOR.NAME.charAt(0)}
 	</div>
 	<div>
-		<p class="font-medium text-gray-900">{AUTHOR.NAME}</p>
-		<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500">
+		<p class="font-medium text-fg">{AUTHOR.NAME}</p>
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
 			<FormattedDate date={date} />
 			{updatedDate && (
 				<>
-					<span class="text-gray-300" aria-hidden="true">
+					<span class="text-line" aria-hidden="true">
 						•
 					</span>
 					<span>
@@ -34,7 +34,7 @@ const { date, updatedDate, readingTime } = Astro.props;
 			)}
 			{readingTime && (
 				<>
-					<span class="text-gray-300" aria-hidden="true">
+					<span class="text-line" aria-hidden="true">
 						•
 					</span>
 					<span class="flex items-center gap-1">

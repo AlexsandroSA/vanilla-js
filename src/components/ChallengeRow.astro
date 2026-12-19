@@ -1,0 +1,58 @@
+---
+import DifficultyBadge from "@/components/home/DifficultyBadge.astro";
+import type { Level } from "@/utils/challenges";
+
+interface Props {
+	id: string;
+	number: number;
+	title: string;
+	description: string;
+	difficulty: Level;
+	tags: string[];
+	status: "soon" | "wip" | "done";
+}
+
+const { id, number, title, description, difficulty, tags, status } =
+	Astro.props;
+
+const statusLabel = {
+	soon: "Em breve",
+	wip: "Em andamento",
+	done: "Resolver →",
+};
+---
+
+<li class="group relative border-b border-line py-5 first:pt-6">
+	<p class="flex items-center gap-2 text-xs text-muted">
+		<span class="text-accent">#{String(number).padStart(3, "0")}</span>
+		<span aria-hidden="true">·</span>
+		<DifficultyBadge difficulty={difficulty} />
+		<span class="ml-auto font-bold text-accent">{statusLabel[status]}</span>
+	</p>
+
+	<h2
+		class:list={[
+			"mt-3 text-base font-bold text-fg",
+			status === "done" && "transition-colors group-hover:text-accent",
+		]}
+	>
+		{status === "done" ? (
+			<a
+				href={`/projetos/${id}/`}
+				class="after:absolute after:inset-0 after:content-['']"
+			>
+				{title}
+			</a>
+		) : (
+			title
+		)}
+	</h2>
+
+	<p class="mt-2 max-w-2xl text-xs/6 text-muted">{description}</p>
+
+	<ul role="list" class="mt-3 flex flex-wrap gap-2">
+		{tags.map((tag) => (
+			<li class="border border-line px-2 py-0.5 text-xs text-muted">{tag}</li>
+		))}
+	</ul>
+</li>

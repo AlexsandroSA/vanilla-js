@@ -42,4 +42,15 @@ const features = defineCollection({
 	}),
 });
 
-export const collections = { blog, projects, features };
+const oneliners = defineCollection({
+	loader: file("./src/content/oneliners.json"),
+	schema: z.object({
+		number: z.number().int().positive(),
+		/** Snippet shown in the card; one console.log per line. */
+		code: z.string().min(1),
+		/** Expected output, one entry per console.log. Never executed. */
+		output: z.array(z.string()).min(1),
+	}),
+});
+
+export const collections = { blog, projects, features, oneliners };

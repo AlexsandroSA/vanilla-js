@@ -5,12 +5,21 @@ import PageLayout from "@/layouts/PageLayout.astro";
 import HomeHero from "@/components/home/HomeHero.astro";
 import SectionHeading from "@/components/home/SectionHeading.astro";
 import ArticleRow from "@/components/home/ArticleRow.astro";
+import OneLinerCard from "@/components/home/OneLinerCard.astro";
 import ChallengeCard from "@/components/home/ChallengeCard.astro";
 import { getPublishedPosts } from "@/utils/collections";
+import { pickDaily } from "@/utils/daily";
 
 const posts = await getPublishedPosts();
 const projects = (await getCollection("projects")).toSorted(
 	(a, b) => a.data.number - b.data.number,
+);
+
+const oneLiner = pickDaily(
+	(await getCollection("oneliners")).toSorted(
+		(a, b) => a.data.number - b.data.number,
+	),
+	new Date(),
 );
 
 const recentPosts = posts.slice(0, 4);
@@ -27,7 +36,9 @@ const stats = [
 	title="Home"
 	description="JavaScript sem amarras, sem dependências. Aventure-se no mundo do VanillaJS e descubra a verdadeira essência da linguagem que move a web."
 >
-	<HomeHero stats={stats} />
+	<HomeHero stats={stats}>
+		{oneLiner && <OneLinerCard slot="aside" {...oneLiner.data} />}
+	</HomeHero>
 
 	<div class="grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
 		<section aria-labelledby="recent-title">

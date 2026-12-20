@@ -5,7 +5,7 @@ description: 'O ECMAScript define "como" a linguagem deve funcionar, e o JavaScr
 tags: ["ECMAScript"]
 pubDate: 2025-03-02
 image:
-  src: "/assets/posts/qual-a-diferenca-entre-javascript-e-ecmascript.webp"
+  src: "../../assets/posts/qual-a-diferenca-entre-javascript-e-ecmascript.webp"
   alt: "JavaScript e ECMAScript"
 ---
 

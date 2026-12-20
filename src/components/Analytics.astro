@@ -1,0 +1,44 @@
+---
+import { SITE } from "@/consts";
+
+const gaId = SITE.GA_ID;
+const enabled = import.meta.env.PROD && Boolean(gaId);
+---
+
+{enabled && (
+	<div
+		id="consent-banner"
+		data-ga-id={gaId}
+		role="region"
+		aria-label="Preferências de privacidade"
+		hidden
+		transition:persist
+		class="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-2xl border border-line bg-surface p-5 shadow-xl sm:flex sm:items-center sm:gap-6"
+	>
+		<p class="text-sm text-muted">
+			Usamos o Google Analytics para entender, de forma anônima, como o site é
+			utilizado. Nenhum dado é coletado sem o seu consentimento.
+		</p>
+		<div class="mt-4 flex shrink-0 gap-3 sm:mt-0">
+			<button
+				type="button"
+				data-consent="denied"
+				class="border border-line px-4 py-2 text-sm font-medium text-fg hover:border-accent"
+			>
+				Recusar
+			</button>
+			<button
+				type="button"
+				data-consent="granted"
+				class="bg-accent px-4 py-2 text-sm font-semibold text-accent-fg hover:opacity-90"
+			>
+				Aceitar
+			</button>
+		</div>
+	</div>
+)}
+
+<script>
+	// No-op when the banner is not rendered (dev, or no GA ID configured).
+	import "@/scripts/analytics";
+</script>

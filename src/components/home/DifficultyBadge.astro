@@ -1,0 +1,18 @@
+---
+interface Props {
+	difficulty: "Iniciante" | "Intermediário" | "Avançado";
+}
+
+const { difficulty } = Astro.props;
+
+// Only the hardest level gets the accent outline, as in the design.
+const styles = {
+	Iniciante: "border-line text-muted",
+	Intermediário: "border-line text-muted",
+	Avançado: "border-accent text-accent",
+} as const;
+---
+
+<span class:list={["border px-2 py-0.5 text-xs", styles[difficulty]]}>
+	{difficulty}
+</span>

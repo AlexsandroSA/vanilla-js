@@ -1,38 +1,84 @@
 ---
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 import PageLayout from "@/layouts/PageLayout.astro";
-import FormattedDate from "@/components/FormattedDate.astro";
-import Hero from "@/components/Hero.astro";
-import TagCloud from "@/components/TagCloud.astro";
-import PostList from "@/components/PostList.astro";
+import HomeHero from "@/components/home/HomeHero.astro";
+import SectionHeading from "@/components/home/SectionHeading.astro";
+import ArticleRow from "@/components/home/ArticleRow.astro";
+import OneLinerCard from "@/components/home/OneLinerCard.astro";
+import ChallengeCard from "@/components/home/ChallengeCard.astro";
+import { getPublishedPosts } from "@/utils/collections";
+import { pickDaily } from "@/utils/daily";
 
-const allPosts = await getCollection("blog");
-const posts = allPosts.sort(
-	(a, b) =>
-		new Date(b.data.pubDate).valueOf() - new Date(a.data.pubDate).valueOf(),
+const posts = await getPublishedPosts();
+const projects = (await getCollection("projects")).toSorted(
+	(a, b) => a.data.number - b.data.number,
 );
+
+const oneLiner = pickDaily(
+	(await getCollection("oneliners")).toSorted(
+		(a, b) => a.data.number - b.data.number,
+	),
+	new Date(),
+);
+
+const recentPosts = posts.slice(0, 4);
+// Challenges that are already playable come first.
+const featuredProjects = projects
+	.toSorted(
+		(a, b) =>
+			Number(b.data.status === "done") - Number(a.data.status === "done"),
+	)
+	.slice(0, 4);
+
+const stats = [
+	{ value: posts.length, label: "artigos" },
+	{ value: projects.length, label: "desafios" },
+	{ value: 0, label: "dependências" },
+];
 ---
 
 <PageLayout
 	title="Home"
 	description="JavaScript sem amarras, sem dependências. Aventure-se no mundo do VanillaJS e descubra a verdadeira essência da linguagem que move a web."
 >
-	<!-- HERO -->
-	<Hero
-		title="Desvendando o JavaScript"
-		description="Sem amarras, sem dependências. Aventure-se no mundo do VanillaJS e descubra a verdadeira essência da linguagem que move a web."
-	/>
+	<HomeHero stats={stats}>
+		{oneLiner && <OneLinerCard slot="aside" {...oneLiner.data} />}
+	</HomeHero>
 
-	<!-- TAGS -->
-	<TagCloud showCount={true} />
+	<div class="grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
+		<section aria-labelledby="recent-title">
+			<SectionHeading
+				id="recent-title"
+				index="01"
+				title="Artigos recentes"
+				href="/blog/"
+			/>
+			<ul role="list">
+				{recentPosts.map((post) => (
+					<ArticleRow post={post} />
+				))}
+			</ul>
+		</section>
 
-	<!-- POSTS -->
-	<section class="mx-auto">
-		<header class="my-4">
-			<h2 class="text-2xl font-bold text-gray-900">Recentes</h2>
-		</header>
-
-		<PostList data={posts} />
-	</section>
+		<section aria-labelledby="challenges-title">
+			<SectionHeading
+				id="challenges-title"
+				index="02"
+				title="Desafios"
+				href="/desafios/"
+			/>
+			<ul role="list" class="mt-6 grid gap-3 sm:grid-cols-2">
+				{featuredProjects.map(({ id, data }) => (
+					<ChallengeCard
+						number={data.number}
+						title={data.title}
+						difficulty={data.difficulty}
+						status={data.status}
+						href={data.status === "done" ? `/projetos/${id}/` : "/projetos/"}
+					/>
+				))}
+			</ul>
+		</section>
+	</div>
 </PageLayout>

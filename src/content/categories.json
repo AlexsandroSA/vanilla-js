@@ -1,0 +1,54 @@
+[
+  {
+    "id": "componentes-ui",
+    "title": "Componentes UI",
+    "description": "Modais, tooltips, dropdowns, tabs e outros elementos de interface",
+    "intro": "Interfaces interativas sem biblioteca de componentes. Aqui o navegador já entrega quase tudo: foco, teclado, eventos e acessibilidade. Falta saber usar.",
+    "topics": [
+      "Gerenciamento de foco e trap focus",
+      "Navegação por teclado",
+      "Atributos ARIA e leitores de tela",
+      "Eventos delegados e estado guardado no DOM"
+    ],
+    "order": 1
+  },
+  {
+    "id": "web-apis",
+    "title": "Web APIs",
+    "description": "Intersection Observer, Geolocation, Web Storage, Fetch e mais",
+    "intro": "As APIs nativas do navegador resolvem muito do que se instala por hábito. Cada desafio parte de um problema real e termina em uma API que você passa a conhecer.",
+    "topics": [
+      "Intersection Observer",
+      "History API",
+      "Fetch e AbortController",
+      "Web Storage"
+    ],
+    "order": 2
+  },
+  {
+    "id": "utilitarios",
+    "title": "Utilitários",
+    "description": "Debounce, throttle, deep clone, formatadores e helpers",
+    "intro": "Funções pequenas, puras e testáveis, do tipo que todo projeto acaba precisando. Escrevê-las do zero é um bom jeito de entender a linguagem.",
+    "topics": [
+      "Debounce e throttle",
+      "Clonagem profunda e referências circulares",
+      "Validação e formatação",
+      "Funções puras fáceis de testar"
+    ],
+    "order": 3
+  },
+  {
+    "id": "mini-apps",
+    "title": "Mini Apps",
+    "description": "Aplicações completas como todo lists, calculadoras e jogos",
+    "intro": "Aplicações pequenas e completas, do estado à tela, sem framework. É onde os fundamentos se encontram e você aprende a organizar código.",
+    "topics": [
+      "Estado da aplicação sem framework",
+      "Renderização com template literals",
+      "Persistência no localStorage",
+      "Organização em módulos ES"
+    ],
+    "order": 4
+  }
+]

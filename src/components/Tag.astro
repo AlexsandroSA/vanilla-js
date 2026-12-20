@@ -1,10 +1,22 @@
 ---
-const { url, text } = Astro.props;
+interface Props {
+	url: string;
+	label: string;
+	count?: number;
+}
+
+const { url, label, count } = Astro.props;
+const ariaLabel =
+	count === undefined
+		? `Tag ${label}`
+		: `Tag ${label}: ${count} ${count === 1 ? "artigo" : "artigos"}`;
 ---
 
 <a
 	href={url}
-	class="relative z-10 rounded-full bg-gray-50 px-3 py-2 font-medium text-gray-600 hover:bg-gray-100"
+	aria-label={ariaLabel}
+	class="relative z-10 border border-line px-3 py-1.5 text-muted transition-colors hover:border-accent hover:text-accent"
 >
-	{text}
+	{count !== undefined && <span aria-hidden="true">({count})</span>}
+	{label}
 </a>

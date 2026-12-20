@@ -1,12 +1,12 @@
 ---
 isDraft: false
 title: "Algoritmos e estruturas de dados: Fila"
-description: "Fila uma estrutura de dados do tipo LIFO (last-in first-out), onde o último elemento a ser inserido, será o primeiro a ser retirado"
-tags: ["Javascript", "Algoritmos", "Estruturas de Dados"]
+description: "Fila é uma estrutura de dados do tipo FIFO (first-in first-out), onde o primeiro elemento a ser inserido será o primeiro a ser retirado."
+tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-09
 image:
-  src: "/assets/posts/algoritmos-e-estrutura-de-dados-fila.webp"
-  alt: "Uma pilha de pratos fazendo referência a estrutura de dados do tipo FIFO (First-In-First-Out)"
+  src: "../../assets/posts/algoritmos-e-estrutura-de-dados-fila.webp"
+  alt: "Uma fila de pessoas fazendo referência à estrutura de dados do tipo FIFO (first-in first-out)"
 ---
 
 São estruturas de dados do tipo FIFO (first-in first-out), onde o primeiro elemento a ser inserido, será o primeiro a ser retirado, ou seja, adiciona-se itens no fim e remove-se do início.
@@ -77,5 +77,5 @@ Use uma fila quando a ordem de processamento exigir que o primeiro elemento adic
 Por último, e não menos importante deixo aqui um vídeo do canal [Programação Dinâmica](https://www.youtube.com/@pgdinamica) no youtube sobre Filas | Estruturas de Dados
 
 <div class="aspect-2/1"> 
-<iframe width="100%" height="400px" src="https://www.youtube.com/embed/tiee9D54tE0?si=Efd2t8KG-L8dm8x_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe width="100%" height="400px" src="https://www.youtube-nocookie.com/embed/tiee9D54tE0?si=Efd2t8KG-L8dm8x_" title="Vídeo: Filas | Estruturas de Dados (Programação Dinâmica)" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>

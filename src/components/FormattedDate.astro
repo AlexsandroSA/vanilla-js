@@ -4,14 +4,17 @@ interface Props {
 }
 
 const { date } = Astro.props;
+
+// Frontmatter dates are parsed as UTC midnight. Formatting in UTC keeps the
+// published day stable regardless of the build machine's timezone.
+const label = date.toLocaleDateString("pt-BR", {
+	year: "numeric",
+	month: "short",
+	day: "numeric",
+	timeZone: "UTC",
+});
 ---
 
-<time class="text-gray-500" datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString("pt-BR", {
-			year: "numeric",
-			month: "short",
-			day: "numeric",
-		})
-	}
+<time class="text-muted" datetime={date.toISOString().slice(0, 10)}>
+	{label}
 </time>

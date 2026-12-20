@@ -1,11 +1,11 @@
 ---
 isDraft: false
 title: "A Evolução do JavaScript: Uma jornada através das versões"
-description: ""
+description: "Do ECMAScript 1 ao lançamento anual de novas versões: conheça as principais mudanças que moldaram o JavaScript moderno."
 tags: ["JavaScript"]
 pubDate: 2025-03-02
 image:
-  src: "/assets/posts/a-evolucao-do-javascript.webp"
+  src: "../../assets/posts/a-evolucao-do-javascript.webp"
   alt: "JavaScript a linguagem de programação que impulsiona a interatividade na web"
 ---
 

@@ -11,7 +11,7 @@ import { getPublishedPosts } from "@/utils/collections";
 import { pickDaily } from "@/utils/daily";
 
 const posts = await getPublishedPosts();
-const projects = (await getCollection("projects")).toSorted(
+const challenges = (await getCollection("challenges")).toSorted(
 	(a, b) => a.data.number - b.data.number,
 );
 
@@ -24,7 +24,7 @@ const oneLiner = pickDaily(
 
 const recentPosts = posts.slice(0, 4);
 // Challenges that are already playable come first.
-const featuredProjects = projects
+const featuredChallenges = challenges
 	.toSorted(
 		(a, b) =>
 			Number(b.data.status === "done") - Number(a.data.status === "done"),
@@ -33,7 +33,7 @@ const featuredProjects = projects
 
 const stats = [
 	{ value: posts.length, label: "artigos" },
-	{ value: projects.length, label: "desafios" },
+	{ value: challenges.length, label: "desafios" },
 	{ value: 0, label: "dependências" },
 ];
 ---
@@ -69,13 +69,13 @@ const stats = [
 				href="/desafios/"
 			/>
 			<ul role="list" class="mt-6 grid gap-3 sm:grid-cols-2">
-				{featuredProjects.map(({ id, data }) => (
+				{featuredChallenges.map(({ id, data }) => (
 					<ChallengeCard
 						number={data.number}
 						title={data.title}
 						difficulty={data.difficulty}
 						status={data.status}
-						href={data.status === "done" ? `/projetos/${id}/` : "/projetos/"}
+						href={data.status === "done" ? `/desafios/${id}/` : "/desafios/"}
 					/>
 				))}
 			</ul>

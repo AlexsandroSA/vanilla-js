@@ -25,26 +25,11 @@ const categories = defineCollection({
 		/** Display order; the file loader would otherwise sort by id. */
 		order: z.number().int().positive(),
 		title: z.string().min(1),
-		/** One line, shown on the card in /projetos. */
+		/** One line, shown on the card in /desafios. */
 		description: z.string().min(1),
 		/** Opening paragraph of the category page. */
 		intro: z.string().min(1),
 		topics: z.array(z.string().min(1)).min(1),
-	}),
-});
-
-const projects = defineCollection({
-	loader: file("./src/content/projects.json"),
-	schema: z.object({
-		/** Stable challenge number, shown as #001. */
-		number: z.number().int().positive(),
-		category: reference("categories"),
-		title: z.string().min(1),
-		description: z.string().min(1),
-		tags: z.array(z.string()),
-		difficulty: z.enum(["Iniciante", "Intermediário", "Avançado"]),
-		status: z.enum(["soon", "wip", "done"]),
-		url: z.url().optional(),
 	}),
 });
 
@@ -71,16 +56,27 @@ const oneliners = defineCollection({
 const challenges = defineCollection({
 	loader: glob({ base: "./src/content/challenges", pattern: "**/*.md" }),
 	schema: z.object({
-		/** The projects entry this challenge page belongs to. */
-		project: reference("projects"),
+		/** Stable challenge number, shown as #001. */
+		number: z.number().int().positive(),
+		title: z.string().min(1),
+		/** One or two sentences, shown on cards and in meta tags. */
+		description: z.string().min(1),
+		category: reference("categories"),
+		difficulty: z.enum(["Iniciante", "Intermediário", "Avançado"]),
+		/** Only "done" challenges have a page; the others are listed as upcoming. */
+		status: z.enum(["soon", "wip", "done"]),
 		estimatedMinutes: z.number().int().positive(),
+		/** Short topic labels, shown on cards. */
+		tags: z.array(z.string().min(1)).default([]),
+		/** Finer-grained concepts the challenge exercises, shown on its page. */
 		concepts: z.array(z.string().min(1)).default([]),
+		/** Starter pen for the challenge, once it is published. */
+		codepen: z.url().optional(),
 	}),
 });
 
 export const collections = {
 	blog,
-	projects,
 	features,
 	oneliners,
 	challenges,

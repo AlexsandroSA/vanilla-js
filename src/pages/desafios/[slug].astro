@@ -10,28 +10,37 @@ export const getStaticPaths = (async () => {
 	const challenges = await getCollection("challenges");
 
 	return Promise.all(
-		challenges.map(async (challenge) => {
-			const project = await getEntry(challenge.data.project);
-			if (!project) {
-				throw new Error(`Challenge "${challenge.id}" has no matching project.`);
-			}
-			return {
-				params: { slug: project.id },
-				props: { challenge, project },
-			};
-		}),
+		challenges
+			// Only finished challenges get a page; the rest are listed as upcoming.
+			.filter((challenge) => challenge.data.status === "done")
+			.map(async (challenge) => ({
+				params: { slug: challenge.id },
+				props: {
+					challenge,
+					category: await getEntry(challenge.data.category),
+				},
+			})),
 	);
 }) satisfies GetStaticPaths;
 
-const { challenge, project } = Astro.props;
+const { challenge, category } = Astro.props;
 const { Content } = await render(challenge);
-const { number, title, description, difficulty, tags } = project.data;
+const {
+	number,
+	title,
+	description,
+	difficulty,
+	tags,
+	concepts,
+	estimatedMinutes,
+	codepen,
+} = challenge.data;
 ---
 
 <PageLayout title={`Desafio: ${title}`} description={description}>
 	<nav aria-label="Navegação estrutural" class="pt-6 text-xs text-muted">
-		<a href="/projetos/" class="transition-colors hover:text-accent">
-			← /projetos
+		<a href="/desafios/" class="transition-colors hover:text-accent">
+			← /desafios
 		</a>
 	</nav>
 
@@ -44,13 +53,32 @@ const { number, title, description, difficulty, tags } = project.data;
 
 		<div class="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted">
 			<DifficultyBadge difficulty={difficulty} />
-			<span>~{challenge.data.estimatedMinutes} min</span>
+			{category && (
+				<a
+					href={`/desafios/categoria/${category.id}/`}
+					class="transition-colors hover:text-accent"
+				>
+					// {category.data.title}
+				</a>
+			)}
+			<span>≈ {estimatedMinutes} min</span>
 			<ul role="list" class="flex flex-wrap gap-2">
-				{[...new Set([...tags, ...challenge.data.concepts])].map((tag) => (
+				{[...new Set([...tags, ...concepts])].map((tag) => (
 					<li class="border border-line px-2 py-0.5">{tag}</li>
 				))}
 			</ul>
 		</div>
+
+		{codepen && (
+			<a
+				href={codepen}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mt-6 inline-block border border-line px-4 py-2 text-xs font-bold text-fg transition-colors hover:border-accent hover:text-accent"
+			>
+				Abrir o ponto de partida no CodePen →
+			</a>
+		)}
 	</div>
 
 	<Prose>

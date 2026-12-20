@@ -13,15 +13,15 @@ export const getStaticPaths = (async () => {
 	const categories = (await getCollection("categories")).toSorted(
 		(a, b) => a.data.order - b.data.order,
 	);
-	const projects = sortByNumber(await getCollection("projects"));
+	const all = sortByNumber(await getCollection("challenges"));
 
 	return categories.map((category) => ({
 		params: { slug: category.id },
 		props: {
 			category,
 			others: categories.filter((other) => other.id !== category.id),
-			challenges: projects.filter(
-				(project) => project.data.category.id === category.id,
+			challenges: all.filter(
+				(challenge) => challenge.data.category.id === category.id,
 			),
 		},
 	}));
@@ -31,10 +31,10 @@ const { category, others, challenges } = Astro.props;
 const { title, description, intro, topics } = category.data;
 ---
 
-<PageLayout title={`${title} | Projetos`} description={description}>
+<PageLayout title={`${title} | Desafios`} description={description}>
 	<nav aria-label="Navegação estrutural" class="pt-6 text-xs text-muted">
-		<a href="/projetos/" class="transition-colors hover:text-accent">
-			← /projetos
+		<a href="/desafios/" class="transition-colors hover:text-accent">
+			← /desafios
 		</a>
 	</nav>
 
@@ -89,7 +89,7 @@ const { title, description, intro, topics } = category.data;
 			{others.map((other) => (
 				<li>
 					<a
-						href={`/projetos/categoria/${other.id}/`}
+						href={`/desafios/categoria/${other.id}/`}
 						class="inline-block border border-line px-3 py-1.5 text-muted transition-colors hover:border-accent hover:text-accent"
 					>
 						{other.data.title}

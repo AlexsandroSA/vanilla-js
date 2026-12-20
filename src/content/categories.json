@@ -41,7 +41,7 @@
   {
     "id": "mini-apps",
     "title": "Mini Apps",
-    "description": "Aplicações completas como todo lists, calculadoras e jogos",
+    "description": "Aplicações completas como listas de tarefas, calculadoras e jogos",
     "intro": "Aplicações pequenas e completas, do estado à tela, sem framework. É onde os fundamentos se encontram e você aprende a organizar código.",
     "topics": [
       "Estado da aplicação sem framework",

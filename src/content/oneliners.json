@@ -39,7 +39,7 @@
     "id": "um-007",
     "number": 7,
     "code": "console.log(Math.max());\nconsole.log(Math.min());\nconsole.log([] + []);",
-    "output": ["-Infinity", "Infinity", "\"\" (string vazia)"]
+    "output": ["-Infinity", "Infinity", ""]
   },
   {
     "id": "um-008",

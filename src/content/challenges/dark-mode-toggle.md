@@ -27,7 +27,7 @@ Construa um botão que alterna entre **tema claro e escuro** em uma página HTML
 2. **Tema por atributo.** O tema vive em `data-theme` no `<html>`, e as cores vêm de CSS custom properties.
 3. **Preferência do sistema.** Na primeira visita, use `prefers-color-scheme` via `matchMedia`.
 4. **Persistência.** A escolha do usuário fica em `localStorage` e vence a preferência do sistema.
-5. **Sem exceções.** Se `localStorage` estiver bloqueado (modo privado, política do navegador), a página continua funcionando.
+5. **Sem erros.** Se `localStorage` estiver bloqueado (modo privado, política do navegador), a página continua funcionando.
 6. **Sem flash.** Ao recarregar, o tema certo aparece desde o primeiro quadro, sem um relâmpago do tema errado.
 7. **Tudo sincronizado.** Mudar o tema em outra aba atualiza esta. Se o usuário nunca escolheu, mudar o tema do sistema também atualiza a página.
 

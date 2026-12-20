@@ -4,8 +4,9 @@ import { getCollection } from "astro:content";
 import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/Hero.astro";
 import SectionHeading from "@/components/home/SectionHeading.astro";
+import { AUTHOR } from "@/consts";
 
-const title = "Sobre o VanillaJS";
+const title = "Sobre o vanilla-js";
 const description =
 	"Aventure-se no mundo do JavaScript puro e descubra a verdadeira essência da linguagem que move a web";
 
@@ -29,7 +30,7 @@ const steps = [
 
 <PageLayout title={title} description={description}>
 	<Hero
-		title="Descubra o poder do VanillaJS"
+		title="Descubra o poder do vanilla-js"
 		description="Em um mundo dominado por frameworks e bibliotecas, existe uma beleza singular em dominar a essência pura do JavaScript. Este é um espaço dedicado a quem quer ir além das abstrações."
 	/>
 
@@ -42,16 +43,16 @@ const steps = [
 		<div class="mt-6 max-w-2xl space-y-4 text-sm/7 text-muted">
 			<p>
 				Frameworks vêm e vão, mas JavaScript permanece. Quando você entende
-				profundamente a linguagem, você não apenas usa ferramentas —
+				profundamente a linguagem, você não apenas usa ferramentas —{" "}
 				<strong class="text-accent">você as cria</strong>.
 			</p>
 			<p>
-				VanillaJS não é sobre rejeitar bibliotecas. É sobre fazer escolhas
+				vanilla-js não é sobre rejeitar bibliotecas. É sobre fazer escolhas
 				conscientes. É saber quando um framework é necessário e quando 50 linhas
 				de JavaScript puro resolvem o problema com mais elegância.
 			</p>
 			<p>
-				Aqui você vai encontrar conteúdo para quem quer entender o
+				Aqui você vai encontrar conteúdo para quem quer entender o{" "}
 				<em>porquê</em>, não apenas o <em>como</em>.
 			</p>
 		</div>
@@ -79,8 +80,8 @@ const steps = [
 	<section class="mb-16" aria-labelledby="philosophy-title">
 		<SectionHeading id="philosophy-title" index="03" title="Nossa filosofia" />
 		<blockquote class="mt-6 max-w-2xl border-l-2 border-accent pl-5 text-base/7 text-fg">
-			"Primeiro, aprenda a fazer sem frameworks. Depois, use-os para ir mais
-			rápido — não para esconder o que você não entende."
+			“Primeiro, aprenda a fazer sem frameworks. Depois, use-os para ir mais
+			rápido — não para esconder o que você não entende.”
 		</blockquote>
 
 		<ol class="mt-8 max-w-2xl space-y-4">
@@ -97,6 +98,40 @@ const steps = [
 		</ol>
 	</section>
 
+	<section class="mb-16" aria-labelledby="author-title">
+		<SectionHeading id="author-title" index="04" title="Quem escreve" />
+		<div class="mt-6 flex max-w-2xl items-start gap-4">
+			<span
+				class="flex size-16 shrink-0 items-center justify-center border border-accent text-2xl font-bold text-accent"
+				aria-hidden="true"
+			>
+				{AUTHOR.NAME.charAt(0)}
+			</span>
+			<div>
+				<p class="text-base font-bold text-fg">{AUTHOR.NAME}</p>
+				<p class="mt-2 text-sm/6 text-muted">{AUTHOR.BIO}</p>
+				<p class="mt-3 flex gap-4 text-xs">
+					<a
+						href={AUTHOR.GITHUB}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-muted transition-colors hover:text-accent"
+					>
+						GitHub ↗
+					</a>
+					<a
+						href={AUTHOR.WEBSITE}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="text-muted transition-colors hover:text-accent"
+					>
+						Site ↗
+					</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
 	<section class="border-t border-line pt-12">
 		<h2 class="text-lg font-bold text-fg">
 			<span class="mr-2 text-accent">&gt;</span>Pronto para começar?
@@ -110,7 +145,7 @@ const steps = [
 				href="/blog/"
 				class="bg-accent px-5 py-3 text-sm font-bold text-accent-fg transition-opacity hover:opacity-90"
 			>
-				Ver artigos →
+				Ler artigos →
 			</a>
 			<a
 				href="/desafios/"

@@ -1,7 +1,7 @@
 export const SITE = {
-	TITLE: "VanillaJS",
+	TITLE: "vanilla-js",
 	DESCRIPTION:
-		"Aventure-se no mundo do VanillaJS e descubra a verdadeira essência da linguagem que move a web.",
+		"Aventure-se no mundo do vanilla-js e descubra a verdadeira essência da linguagem que move a web.",
 	LANGUAGE: "pt-BR",
 	LOCALE: "pt_BR",
 	DEFAULT_OG_IMAGE: "/assets/og/default.png",

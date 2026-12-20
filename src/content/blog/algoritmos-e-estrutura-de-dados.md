@@ -1,7 +1,7 @@
 ---
 isDraft: false
 title: "Algoritmos e estruturas de dados: A base da programação"
-description: "Tudo o que você precisa saber sobre algoritmos e estrutura de dados"
+description: "Tudo o que você precisa saber sobre algoritmos e estruturas de dados"
 tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-01
 image:

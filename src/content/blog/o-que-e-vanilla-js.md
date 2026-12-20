@@ -2,6 +2,7 @@
 isDraft: false
 title: "O que é Vanilla JS?"
 description: "Entenda o que é Vanilla JS, a origem do termo e por que dominar o JavaScript puro é essencial antes de usar frameworks."
+subject: linguagem-javascript
 pubDate: 2025-02-18
 tags: ["Vanilla JS"]
 image:

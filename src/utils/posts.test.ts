@@ -2,11 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import {
 	collectTags,
+	countBySubject,
+	filterBySubject,
 	filterByTag,
 	getReadingTime,
 	isPublished,
 	sortByDateDesc,
 	type PostLike,
+	type SubjectPostLike,
 } from "./posts";
 
 const post = (
@@ -97,5 +100,39 @@ describe("getReadingTime", () => {
 	it("rounds up by words per minute", () => {
 		expect(getReadingTime(Array(201).fill("palavra").join(" "))).toBe(2);
 		expect(getReadingTime(Array(200).fill("palavra").join(" "))).toBe(1);
+	});
+});
+
+describe("subjects", () => {
+	const withSubject = (id: string, subject: string): SubjectPostLike => ({
+		id,
+		data: {
+			pubDate: new Date("2025-01-01"),
+			tags: [],
+			subject: { id: subject },
+		},
+	});
+	const posts = [
+		withSubject("a", "algoritmos"),
+		withSubject("b", "navegador"),
+		withSubject("c", "algoritmos"),
+	];
+
+	it("filters posts by subject id", () => {
+		expect(filterBySubject(posts, "algoritmos").map((p) => p.id)).toEqual([
+			"a",
+			"c",
+		]);
+		expect(filterBySubject(posts, "web-apis")).toEqual([]);
+	});
+
+	it("counts every given subject in order, including empty ones", () => {
+		expect(
+			countBySubject(posts, ["navegador", "web-apis", "algoritmos"]),
+		).toEqual([
+			{ id: "navegador", count: 1 },
+			{ id: "web-apis", count: 0 },
+			{ id: "algoritmos", count: 2 },
+		]);
 	});
 });

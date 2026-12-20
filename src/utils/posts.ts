@@ -70,3 +70,28 @@ export const getReadingTime = (
 	const words = text.trim().split(/\s+/).filter(Boolean).length;
 	return Math.max(1, Math.ceil(words / wordsPerMinute));
 };
+
+/** A post that belongs to one subject (a resolved `reference()` is `{ collection, id }`). */
+export interface SubjectPostLike extends PostLike {
+	data: PostLike["data"] & { subject: { id: string } };
+}
+
+export interface SubjectSummary {
+	id: string;
+	count: number;
+}
+
+export const filterBySubject = <T extends SubjectPostLike>(
+	posts: readonly T[],
+	subjectId: string,
+): T[] => posts.filter((post) => post.data.subject.id === subjectId);
+
+/** One entry per given subject id, in the given order, zero counts included. */
+export const countBySubject = (
+	posts: readonly SubjectPostLike[],
+	subjectIds: readonly string[],
+): SubjectSummary[] =>
+	subjectIds.map((id) => ({
+		id,
+		count: posts.filter((post) => post.data.subject.id === id).length,
+	}));

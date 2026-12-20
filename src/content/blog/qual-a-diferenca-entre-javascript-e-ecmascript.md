@@ -2,6 +2,7 @@
 isDraft: false
 title: "Qual é a diferença entre JavaScript e ECMAScript?"
 description: "ECMAScript é a especificação, o padrão que define a linguagem. JavaScript é a implementação que segue esse padrão e acrescenta recursos como as APIs do navegador."
+subject: linguagem-javascript
 tags: ["ECMAScript"]
 pubDate: 2025-03-02
 image:

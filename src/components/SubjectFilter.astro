@@ -1,0 +1,46 @@
+---
+interface Props {
+	subjects: { id: string; title: string; count: number }[];
+	/** Total published posts, shown on "Todos". */
+	total: number;
+	/** Id of the active subject; undefined means "Todos". */
+	current?: string;
+}
+
+const { subjects, total, current } = Astro.props;
+
+const filters = [
+	{ href: "/blog/", label: "Todos", count: total, active: !current },
+	...subjects.map(({ id, title, count }) => ({
+		href: `/blog/assunto/${id}/`,
+		label: title,
+		count,
+		active: id === current,
+	})),
+];
+---
+
+<nav aria-label="Filtrar por assunto" class="mb-8">
+	<ul role="list" class="flex flex-wrap gap-3 text-xs">
+		{filters.map(({ href, label, count, active }) => (
+			<li>
+				<a
+					href={href}
+					aria-current={active ? "page" : undefined}
+					class:list={[
+						"inline-block border px-3 py-1.5 transition-colors",
+						active
+							? "border-accent bg-accent font-bold text-accent-fg"
+							: "border-line text-muted hover:border-accent hover:text-accent",
+					]}
+				>
+					{label}
+					<span aria-hidden="true" class="ml-1">
+						({count})
+					</span>
+					<span class="sr-only">, {count} artigos</span>
+				</a>
+			</li>
+		))}
+	</ul>
+</nav>

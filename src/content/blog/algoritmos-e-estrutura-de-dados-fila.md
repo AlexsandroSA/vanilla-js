@@ -2,6 +2,7 @@
 isDraft: false
 title: "Algoritmos e estruturas de dados: Fila"
 description: "Fila é uma estrutura de dados do tipo FIFO (first-in first-out), onde o primeiro elemento a ser inserido será o primeiro a ser retirado."
+subject: algoritmos
 tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-09
 image:

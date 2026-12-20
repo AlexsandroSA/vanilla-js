@@ -4,41 +4,40 @@ import { Icon } from "astro-icon/components";
 
 import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/Hero.astro";
+import ChallengeRow from "@/components/ChallengeRow.astro";
+import LevelFilter from "@/components/LevelFilter.astro";
+import SectionHeading from "@/components/home/SectionHeading.astro";
 import { REPOSITORY } from "@/consts";
+import { sortByNumber } from "@/utils/challenges";
 
-const title = "Projetos";
+const title = "Desafios";
 const description =
-	"Explore projetos práticos construídos com JavaScript puro — sem frameworks, apenas código limpo e funcional";
+	"Desafios práticos de JavaScript puro, do básico ao avançado. Explore por categoria ou filtre pelo seu nível.";
 
-const projects = (await getCollection("projects"))
-	.map(({ id, data }) => ({ id, ...data }))
-	.toSorted((a, b) => a.number - b.number);
+const challenges = sortByNumber(await getCollection("challenges"));
 
 const categories = (await getCollection("categories"))
 	.toSorted((a, b) => a.data.order - b.data.order)
 	.map(({ id, data }) => ({
 		id,
 		...data,
-		count: projects.filter((project) => project.category.id === id).length,
+		count: challenges.filter((challenge) => challenge.data.category.id === id)
+			.length,
 	}));
 ---
 
 <PageLayout title={title} description={description}>
-	<Hero
-		title="Projetos"
-		description="Cada projeto aqui é uma oportunidade de aprender na prática. Código comentado, explicações detalhadas e foco em boas práticas."
-	/>
+	<Hero title={title} description={description} />
+
 	<section class="mb-16" aria-labelledby="categories-title">
-		<h2 id="categories-title" class="sr-only">
-			Categorias
-		</h2>
-		<ul role="list" class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+		<SectionHeading id="categories-title" index="01" title="Categorias" />
+		<ul role="list" class="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
 			{categories.map((category) => (
 				<li class="group relative border border-line bg-surface p-4 transition-colors hover:border-accent">
 					<h3 class="text-sm font-bold text-fg">
 						<span class="mr-1 text-accent">//</span>
 						<a
-							href={`/projetos/categoria/${category.id}/`}
+							href={`/desafios/categoria/${category.id}/`}
 							class="after:absolute after:inset-0 after:content-['']"
 						>
 							{category.title}
@@ -53,13 +52,25 @@ const categories = (await getCollection("categories"))
 		</ul>
 	</section>
 
+	<section class="mb-16" aria-labelledby="all-title">
+		<SectionHeading id="all-title" index="02" title="Todos os desafios" />
+		<div class="mt-6">
+			<LevelFilter challenges={challenges} />
+		</div>
+		<ul role="list">
+			{challenges.map(({ id, data }) => (
+				<ChallengeRow id={id} {...data} />
+			))}
+		</ul>
+	</section>
+
 	<section class="border border-dashed border-line p-6 sm:p-8">
 		<h2 class="text-lg font-bold text-fg">
-			<span class="mr-2 text-accent">&gt;</span>Tem uma ideia de projeto?
+			<span class="mr-2 text-accent">&gt;</span>Tem uma ideia de desafio?
 		</h2>
 		<p class="mt-3 max-w-xl text-sm/6 text-muted">
 			Adoraria ouvir suas sugestões! Se você tem uma ideia que gostaria de ver
-			implementada em VanillaJS, abra uma issue.
+			implementada em vanilla-js, abra uma issue.
 		</p>
 		<a
 			href={`${REPOSITORY}/issues/new?template=sugestao.yml`}

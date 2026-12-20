@@ -10,6 +10,12 @@ import rehypeExternalLinks from "rehype-external-links";
 export default defineConfig({
 	site: "https://www.vanilla-js.com.br",
 	trailingSlash: "always",
+	// The old /projetos/ tree was merged into /desafios/.
+	redirects: {
+		"/projetos": "/desafios",
+		"/projetos/categoria/[slug]": "/desafios/categoria/[slug]",
+		"/projetos/[slug]": "/desafios/[slug]",
+	},
 	prefetch: {
 		prefetchAll: true,
 		defaultStrategy: "hover",

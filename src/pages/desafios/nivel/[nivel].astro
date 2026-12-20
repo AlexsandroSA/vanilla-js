@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+
+import PageLayout from "@/layouts/PageLayout.astro";
+import Hero from "@/components/Hero.astro";
+import ChallengeRow from "@/components/ChallengeRow.astro";
+import LevelFilter from "@/components/LevelFilter.astro";
+import {
+	LEVELS,
+	filterByLevel,
+	levelSlug,
+	sortByNumber,
+} from "@/utils/challenges";
+
+export const getStaticPaths = (() =>
+	LEVELS.map((level) => ({
+		params: { nivel: levelSlug(level) },
+		props: { label: level },
+	}))) satisfies GetStaticPaths;
+
+const { nivel } = Astro.params;
+const { label } = Astro.props;
+
+const challenges = sortByNumber(await getCollection("challenges"));
+const visible = filterByLevel(challenges, nivel);
+
+const title = `Desafios: ${label}`;
+const description = `Desafios de JavaScript puro de nível ${label.toLowerCase()}.`;
+---
+
+<PageLayout title={title} description={description}>
+	<nav aria-label="Navegação estrutural" class="pt-6 text-xs text-muted">
+		<a href="/desafios/" class="transition-colors hover:text-accent">
+			← /desafios
+		</a>
+	</nav>
+
+	<Hero title={title} description={description} />
+	<LevelFilter challenges={challenges} current={nivel} />
+
+	{visible.length > 0 ? (
+		<ul role="list">
+			{visible.map(({ id, data }) => (
+				<ChallengeRow id={id} {...data} />
+			))}
+		</ul>
+	) : (
+		<p class="border border-dashed border-line p-6 text-sm text-muted">
+			Nenhum desafio neste nível ainda.
+		</p>
+	)}
+</PageLayout>

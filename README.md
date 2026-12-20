@@ -83,7 +83,7 @@ vanilla-js/
 ├── src/
 │   ├── assets/posts/    # Imagens de capa (otimizadas pelo astro:assets)
 │   ├── components/      # Componentes Astro reutilizáveis
-│   ├── content/         # Posts (Markdown) e dados (projetos, features)
+│   ├── content/         # Posts (Markdown) e dados (desafios, categorias, features)
 │   ├── icons/           # Ícones SVG
 │   ├── layouts/         # BaseLayout, PageLayout, PostLayout
 │   ├── pages/           # Rotas da aplicação

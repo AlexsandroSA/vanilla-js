@@ -1,7 +1,20 @@
 ---
-project: dark-mode-toggle
+number: 6
+title: Dark Mode Toggle
+description: Implementação de tema escuro com persistência em localStorage e respeito às preferências do sistema.
+category: componentes-ui
+difficulty: Iniciante
+status: done
 estimatedMinutes: 30
-concepts: ["CSS Variables", "localStorage", "matchMedia", "aria-pressed"]
+tags:
+  - CSS Variables
+  - localStorage
+  - Media Queries
+concepts:
+  - CSS Variables
+  - localStorage
+  - matchMedia
+  - aria-pressed
 ---
 
 ## O desafio

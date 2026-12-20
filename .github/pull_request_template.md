@@ -12,7 +12,7 @@
 
 ## Como testar
 
-<!-- Passos para ver a mudança funcionando (ex.: `npm run dev` e abrir /projetos/). -->
+<!-- Passos para ver a mudança funcionando (ex.: `npm run dev` e abrir /desafios/). -->
 
 ## Capturas de tela
 

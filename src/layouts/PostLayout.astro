@@ -17,10 +17,19 @@ interface Props {
 	pubDate: Date;
 	updatedDate?: Date;
 	readingTime: number;
+	subject?: { id: string; title: string };
 }
 
-const { id, title, description, image, pubDate, updatedDate, readingTime } =
-	Astro.props;
+const {
+	id,
+	title,
+	description,
+	image,
+	pubDate,
+	updatedDate,
+	readingTime,
+	subject,
+} = Astro.props;
 
 // 1200x630 JPEG is the most widely supported format and size for OG/Twitter cards.
 const ogImage = await getImage({
@@ -44,8 +53,21 @@ const ogImage = await getImage({
 >
 	<div transition:animate="fade">
 		<article>
+			{subject && (
+				<p class="mt-6 text-xs">
+					<a
+						href={`/blog/assunto/${subject.id}/`}
+						class="text-accent transition-colors hover:underline"
+					>
+						// {subject.title}
+					</a>
+				</p>
+			)}
 			<h1
-				class="mt-6 text-3xl leading-tight font-extrabold tracking-tight text-fg sm:text-4xl lg:text-5xl"
+				class:list={[
+					subject ? "mt-3" : "mt-6",
+					"text-3xl leading-tight font-extrabold tracking-tight text-fg sm:text-4xl lg:text-5xl",
+				]}
 				transition:animate="slide"
 			>
 				{title}

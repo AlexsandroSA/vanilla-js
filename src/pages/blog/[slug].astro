@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { render } from "astro:content";
+import { getEntry, render } from "astro:content";
 
 import PostLayout from "@/layouts/PostLayout.astro";
 import { getPublishedPosts, type Post } from "@/utils/collections";
@@ -22,8 +22,14 @@ interface Props {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const readingTime = getReadingTime(post.body);
+const subject = await getEntry(post.data.subject);
 ---
 
-<PostLayout id={post.id} {...post.data} readingTime={readingTime}>
+<PostLayout
+	id={post.id}
+	{...post.data}
+	readingTime={readingTime}
+	subject={subject && { id: subject.id, title: subject.data.title }}
+>
 	<Content />
 </PostLayout>

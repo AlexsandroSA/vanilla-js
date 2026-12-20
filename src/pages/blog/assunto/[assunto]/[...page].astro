@@ -1,0 +1,73 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+import { getCollection } from "astro:content";
+
+import PageLayout from "@/layouts/PageLayout.astro";
+import Hero from "@/components/Hero.astro";
+import ArticleRow from "@/components/home/ArticleRow.astro";
+import Pagination from "@/components/Pagination.astro";
+import SubjectFilter from "@/components/SubjectFilter.astro";
+import { SITE } from "@/consts";
+import {
+	getPostsBySubject,
+	getPublishedPosts,
+	getSubjectsWithCounts,
+	type Post,
+} from "@/utils/collections";
+
+// Every subject gets a page, even without posts yet (it shows an empty state).
+export const getStaticPaths = (async ({ paginate }) => {
+	const subjects = await getCollection("subjects");
+
+	const pages = await Promise.all(
+		subjects.map(async (subject) =>
+			paginate(await getPostsBySubject(subject.id), {
+				params: { assunto: subject.id },
+				props: { subject },
+				pageSize: SITE.POSTS_PER_PAGE,
+			}),
+		),
+	);
+	return pages.flat();
+}) satisfies GetStaticPaths;
+
+interface Props {
+	page: Page<Post>;
+	subject: Awaited<ReturnType<typeof getCollection<"subjects">>>[number];
+}
+
+const { page, subject } = Astro.props;
+const subjects = await getSubjectsWithCounts();
+const total = (await getPublishedPosts()).length;
+
+const { title: subjectTitle, intro, description } = subject.data;
+const title =
+	page.currentPage > 1
+		? `${subjectTitle}: página ${page.currentPage}`
+		: subjectTitle;
+---
+
+<PageLayout title={`${title} | Blog`} description={description}>
+	<nav aria-label="Navegação estrutural" class="pt-6 text-xs text-muted">
+		<a href="/blog/" class="transition-colors hover:text-accent">
+			← /blog
+		</a>
+	</nav>
+
+	<Hero title={title} description={intro} />
+	<SubjectFilter subjects={subjects} total={total} current={subject.id} />
+
+	{page.data.length > 0 ? (
+		<ul role="list">
+			{page.data.map((post) => (
+				<ArticleRow post={post} headingLevel="h2" />
+			))}
+		</ul>
+	) : (
+		<p class="border border-dashed border-line p-6 text-sm text-muted">
+			Ainda não há artigos neste assunto.
+		</p>
+	)}
+
+	<Pagination page={page} />
+</PageLayout>

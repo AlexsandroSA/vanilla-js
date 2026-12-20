@@ -4,8 +4,14 @@ import type { GetStaticPaths, Page } from "astro";
 import PageLayout from "@/layouts/PageLayout.astro";
 import Hero from "@/components/Hero.astro";
 import ArticleRow from "@/components/home/ArticleRow.astro";
+import Pagination from "@/components/Pagination.astro";
+import SubjectFilter from "@/components/SubjectFilter.astro";
 import { SITE } from "@/consts";
-import { getPublishedPosts, type Post } from "@/utils/collections";
+import {
+	getPublishedPosts,
+	getSubjectsWithCounts,
+	type Post,
+} from "@/utils/collections";
 
 export const getStaticPaths = (async ({ paginate }) => {
 	const posts = await getPublishedPosts();
@@ -17,6 +23,7 @@ interface Props {
 }
 
 const { page } = Astro.props;
+const subjects = await getSubjectsWithCounts();
 
 const title =
 	page.currentPage === 1 ? "Blog" : `Blog: página ${page.currentPage}`;
@@ -26,6 +33,7 @@ const description =
 
 <PageLayout title={title} description={description}>
 	<Hero title={title} description={description} />
+	<SubjectFilter subjects={subjects} total={page.total} />
 
 	<ul role="list">
 		{page.data.map((post) => (
@@ -33,28 +41,5 @@ const description =
 		))}
 	</ul>
 
-	{page.lastPage > 1 && (
-		<nav
-			aria-label="Paginação"
-			class="mt-12 flex items-center justify-between text-sm font-medium"
-		>
-			{page.url.prev ? (
-				<a href={page.url.prev} rel="prev" class="text-accent hover:underline">
-					← Mais recentes
-				</a>
-			) : (
-				<span />
-			)}
-			<span class="text-muted">
-				Página {page.currentPage} de {page.lastPage}
-			</span>
-			{page.url.next ? (
-				<a href={page.url.next} rel="next" class="text-accent hover:underline">
-					Mais antigos →
-				</a>
-			) : (
-				<span />
-			)}
-		</nav>
-	)}
+	<Pagination page={page} />
 </PageLayout>

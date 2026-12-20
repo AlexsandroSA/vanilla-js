@@ -2,6 +2,7 @@
 isDraft: false
 title: "Algoritmos e estruturas de dados: Pilha"
 description: "Pilha é uma estrutura de dados do tipo LIFO (last-in first-out), onde o último elemento a ser inserido será o primeiro a ser retirado."
+subject: algoritmos
 tags: ["JavaScript", "Algoritmos", "Estruturas de Dados"]
 pubDate: 2025-03-10
 image:

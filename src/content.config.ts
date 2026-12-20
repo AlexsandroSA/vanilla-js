@@ -2,6 +2,19 @@ import { file, glob } from "astro/loaders";
 import { defineCollection, reference } from "astro:content";
 import { z } from "astro/zod";
 
+const subjects = defineCollection({
+	loader: file("./src/content/subjects.json"),
+	schema: z.object({
+		/** Display order; the file loader would otherwise sort by id. */
+		order: z.number().int().positive(),
+		title: z.string().min(1),
+		/** One line, shown on the subject card. */
+		description: z.string().min(1),
+		/** Opening paragraph of the subject page. */
+		intro: z.string().min(1),
+	}),
+});
+
 const blog = defineCollection({
 	loader: glob({ base: "./src/content/blog", pattern: "**/*.md" }),
 	schema: ({ image }) =>
@@ -9,6 +22,8 @@ const blog = defineCollection({
 			isDraft: z.boolean().default(false),
 			title: z.string().min(1),
 			description: z.string().min(1),
+			/** The one subject the post belongs to; tags stay free-form. */
+			subject: reference("subjects"),
 			tags: z.array(z.string().min(1)).default([]),
 			image: z.object({
 				src: image(),
@@ -77,6 +92,7 @@ const challenges = defineCollection({
 
 export const collections = {
 	blog,
+	subjects,
 	features,
 	oneliners,
 	challenges,

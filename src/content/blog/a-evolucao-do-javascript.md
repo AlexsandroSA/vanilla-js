@@ -2,6 +2,7 @@
 isDraft: false
 title: "A Evolução do JavaScript: Uma jornada através das versões"
 description: "Do ECMAScript 1 ao lançamento anual de novas versões: conheça as principais mudanças que moldaram o JavaScript moderno."
+subject: linguagem-javascript
 tags: ["JavaScript"]
 pubDate: 2025-03-02
 image:

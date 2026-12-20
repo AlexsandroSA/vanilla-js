@@ -1,0 +1,37 @@
+[
+  {
+    "id": "linguagem-javascript",
+    "order": 1,
+    "title": "Linguagem JavaScript",
+    "description": "História, especificação, sintaxe e recursos da linguagem",
+    "intro": "O que a linguagem é, de onde veio e como ela evolui. Aqui ficam os artigos sobre ECMAScript, versões, tipos, escopo e os recursos que fazem o JavaScript funcionar."
+  },
+  {
+    "id": "algoritmos",
+    "order": 2,
+    "title": "Algoritmos",
+    "description": "Algoritmos e estruturas de dados implementados em JavaScript",
+    "intro": "Pilhas, filas, listas, ordenação e busca, escritos em JavaScript puro. O objetivo é entender como cada estrutura funciona por dentro, e não só usá-la."
+  },
+  {
+    "id": "navegador",
+    "order": 3,
+    "title": "Navegador",
+    "description": "DOM, eventos, renderização e o que acontece dentro do browser",
+    "intro": "O navegador é o ambiente onde o JavaScript mais roda. Artigos sobre o DOM, eventos, o ciclo de renderização e como o browser executa o seu código."
+  },
+  {
+    "id": "web-apis",
+    "order": 4,
+    "title": "Web APIs",
+    "description": "Fetch, Storage, Intersection Observer e outras APIs nativas",
+    "intro": "As APIs que o navegador oferece além da linguagem: rede, armazenamento, observadores, histórico e muito mais, sem instalar nada."
+  },
+  {
+    "id": "utilitarios",
+    "order": 5,
+    "title": "Utilitários",
+    "description": "Funções e técnicas do dia a dia: datas, strings, arrays e formatação",
+    "intro": "Pequenas funções e padrões que resolvem problemas comuns: manipular datas, strings e coleções, formatar valores e escrever código mais limpo."
+  }
+]

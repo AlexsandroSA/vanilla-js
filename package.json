@@ -33,10 +33,10 @@
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "astro-icon": "^1.2.0",
-    "astro-seo-meta": "^7.0.2",
-    "astro-seo-schema": "^7.0.2",
+    "astro-seo-meta": "^7.1.0",
+    "astro-seo-schema": "^7.0.4",
     "rehype-external-links": "^3.0.0",
     "tailwindcss": "^4.3.5"
   },
